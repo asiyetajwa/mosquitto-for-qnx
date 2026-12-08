@@ -17,7 +17,7 @@ if [ "$TARGET" = qnx ]; then
   # empty archive satisfies the link without changing what the binaries use.
   mkdir -p "$STAGE/lib"
   [ -f "$STAGE/lib/libdl.a" ] || ntox86_64-ar rc "$STAGE/lib/libdl.a" 2>/dev/null || x86_64-pc-nto-qnx8.0.0-ar rc "$STAGE/lib/libdl.a"
-  CM+=(-DCMAKE_EXE_LINKER_FLAGS="-L$STAGE/lib" -DCMAKE_SHARED_LINKER_FLAGS="-L$STAGE/lib" -DCMAKE_MODULE_LINKER_FLAGS="-L$STAGE/lib")
+  CM+=(-DCMAKE_EXE_LINKER_FLAGS="-L$STAGE/lib -lsocket" -DCMAKE_SHARED_LINKER_FLAGS="-L$STAGE/lib -lsocket" -DCMAKE_MODULE_LINKER_FLAGS="-L$STAGE/lib -lsocket")
 fi
 
 fetch() { # name url tag
