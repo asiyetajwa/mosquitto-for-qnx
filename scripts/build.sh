@@ -51,3 +51,8 @@ find "$B/mosquitto/test/unit" -type f -perm -u+x -name '*-test' -exec cp {} "$OU
 cp -r "$SRC/mosquitto/test/unit/broker/files" "$OUT/tests/files"
 echo "$SRC/mosquitto/test/unit/broker" > "$OUT/tests/source_dir.txt"   # the unit tests read their fixtures from this compiled-in path
 echo "built $TARGET: $(ls "$OUT/sbin" "$OUT/bin" 2>/dev/null | tr '\n' ' ')"; ls "$OUT/tests"
+
+# The benchmark, built against the libmosquitto just installed.
+if [ "$TARGET" = qnx ]; then CC=(qcc -Vgcc_ntox86_64 -lsocket); else CC=(gcc); fi
+"${CC[@]}" -O2 -Wall -Wextra -o "$OUT/bin/mqbench" "$HERE/bench/mqbench.c" -I"$OUT/include" -I"$STAGE/include" -L"$OUT/lib" -lmosquitto
+echo "built mqbench for $TARGET"
