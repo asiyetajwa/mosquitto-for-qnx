@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Builds upstream Mosquitto with this repository's porting layer.
+#   scripts/build.sh qnx     cross-build for QNX 8.0 x86_64 (source qnxsdp-env.sh first)
+#   scripts/build.sh linux   native Linux build of the same sources (the baseline)
+# Output: out/<target>/ (installed tree, plus the unit-test binaries under out/<target>/tests)
+set -euo pipefail
+TARGET=${1:?qnx or linux}
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+. "$HERE/scripts/versions.env"
+W=$HERE/work; SRC=$W/src; B=$W/build-$TARGET; STAGE=$W/stage-$TARGET; OUT=$HERE/out/$TARGET
+mkdir -p "$SRC" "$B" "$STAGE" "$OUT"
+JOBS=$(nproc 2>/dev/null || echo 4)
+CM=(-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$STAGE" -DCMAKE_PREFIX_PATH="$STAGE")
+[ "$TARGET" = qnx ] && CM+=(-DCMAKE_TOOLCHAIN_FILE="$HERE/qnx/qnx-x86_64.toolchain.cmake" -DQNX_STAGE="$STAGE")
+
+fetch() { # name url tag
+  [ -d "$SRC/$1" ] || git clone -q --depth 1 -b "$3" "$2" "$SRC/$1"
+}
+fetch mosquitto https://github.com/eclipse-mosquitto/mosquitto "$MOSQUITTO_TAG"
+fetch cjson https://github.com/DaveGamble/cJSON "$CJSON_TAG"
+fetch cunit https://gitlab.com/cunity/cunit.git "$CUNIT_TAG"
+fetch googletest https://github.com/google/googletest "$GTEST_TAG"
+
+# Porting layer: apply each patch once.
+cd "$SRC/mosquitto"
+for p in "$HERE"/patches/*.patch; do
+  git apply --check "$p" 2>/dev/null && git apply "$p" && echo "applied $(basename "$p")" || git apply -R --check "$p" 2>/dev/null || { echo "patch $p does not apply"; exit 1; }
+done
+
+cmake -S "$SRC/cjson" -B "$B/cjson" "${CM[@]}" -DENABLE_CJSON_TEST=OFF -DBUILD_SHARED_LIBS=OFF -DENABLE_CJSON_UTILS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON >/dev/null
+cmake --build "$B/cjson" -j"$JOBS" >/dev/null && cmake --install "$B/cjson" >/dev/null
+cmake -S "$SRC/cunit" -B "$B/cunit" "${CM[@]}" -DCUNIT_DISABLE_TESTS=ON -DCUNIT_DISABLE_EXAMPLES=ON -DBUILD_SHARED_LIBS=OFF >/dev/null
+cmake --build "$B/cunit" -j"$JOBS" >/dev/null && cmake --install "$B/cunit" >/dev/null
+cmake -S "$SRC/googletest" -B "$B/googletest" "${CM[@]}" -DBUILD_GMOCK=ON -DBUILD_SHARED_LIBS=OFF >/dev/null
+cmake --build "$B/googletest" -j"$JOBS" >/dev/null && cmake --install "$B/googletest" >/dev/null
+
+cmake -S "$SRC/mosquitto" -B "$B/mosquitto" "${CM[@]}" -DCMAKE_INSTALL_PREFIX="$OUT" \
+  -DWITH_TLS=ON -DWITH_TESTS=ON -DWITH_LTO=OFF -DWITH_CTRL_SHELL=OFF -DWITH_LIB_CPP=ON -DWITH_DOCS=OFF \
+  -DCUnit_INCLUDE_DIR="$STAGE/include" -DCUnit_LIBRARY="$(ls "$STAGE"/lib*/libcunit.a | head -1)"
+cmake --build "$B/mosquitto" -j"$JOBS"
+cmake --install "$B/mosquitto"
+mkdir -p "$OUT/tests"
+find "$B/mosquitto/test/unit" -type f -perm -u+x -name '*-test' -exec cp {} "$OUT/tests/" \;
+cp -r "$SRC/mosquitto/test/unit/broker/files" "$OUT/tests/files" 2>/dev/null || true
+echo "built $TARGET: $(ls "$OUT/sbin" "$OUT/bin" 2>/dev/null | tr '\n' ' ')"; ls "$OUT/tests"
