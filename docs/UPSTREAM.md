@@ -20,16 +20,22 @@ implicit declaration of ntohl. Include it directly on non-Windows builds.
 Signed-off-by: NAME <EMAIL>
 ```
 
-`patches/0003-broker-never-pass-null-to-printf-s.patch`: the broker passes NULL strings to `%s` in log messages. glibc prints `(null)`; the C standard leaves it undefined and QNX's libc faults in `strlen()`, so on QNX the broker crashed in five upstream tests. QNX's dumper wrote a core for each crash, and the SDP's gdb traced each one to its log call:
+`patches/0003-broker-never-pass-null-to-printf-s.patch`: the broker passes NULL strings to `%s` in log messages. glibc prints `(null)`; the C standard leaves it undefined and QNX's libc faults in `strlen()`, so on QNX the broker and client library crashed in 17 upstream tests. QNX's dumper wrote a core for each crash, and the SDP's gdb traced each one to its log call:
 
 | Test | Log call | NULL argument |
 |---|---|---|
 | 06-bridge-b2br-disconnect-qos1, 06-bridge-connack-v4-error | `do_disconnect()`, src/loop.c | `context->address` (bridges have none) |
 | 21-proxy-v1-success | `do_disconnect()`, src/loop.c | `context->id` and `context->address` (not read yet) |
-| 07-will-null-topic | `will__read()`, src/handle_connect.c | `context->id` (not set yet at that point) |
+| 07-will-null-topic | `will__read()`, src/handle_connect.c | `context->id` (not set yet) |
+| msg_sequence_test | `read_and_reset_keepalive()` and the overlong-length check, src/handle_connect.c; `property__process_connect()` and `property__process_will()`, src/property_broker.c | `context->id` (not set yet) |
 | 17-control-list-listeners | `broker__process_list_listeners()`, src/broker_control.c | `admin_username` (anonymous client) |
+| 09-plugin-unsupported | `LIB_ERROR()`, src/plugin_init.c | `dlerror()` (NULL on QNX after a failed `dlsym`) |
+| apps-ctrl-dynsec | `dynsec_clients__process_set_id()`, plugins/dynamic-security/clients.c | `client->clientid` (cleared) |
+| 02-subscribe-env, 03-publish-env, 04-rr-env, 03-publish-tls | `handle__connack()`, lib/handle_connack.c | `mosq->id` (server-assigned id not set yet; the library's own `SAFE_PRINT` was not used here) |
 
-The fix: `do_disconnect()` falls back to `unknown` for a missing address or id; `will__read()` logs the address and port like the other CONNECT protocol errors; the `$CONTROL/broker` commands log an empty username for an anonymous client. `test/broker/21-proxy-v2-long-tlv.py` expected the glibc text `Client (null) [(null):0]` and now expects `Client unknown [unknown:0]`. The same pattern (`%s` with `mosquitto_client_username()`) appears in the dynamic-security plugin's log calls; they are left for upstream to judge, since that plugin's admin clients normally have usernames.
+With the fix, the upstream suite on the QNX 8.0 target went from 311 to 381 of 391 tests passing (Linux: 386 of 391; the 5 HTTP API tests fail on both because neither build has libmicrohttpd).
+
+The fix: `do_disconnect()` falls back to `unknown` for a missing address or id; CONNECT protocol errors raised before the client id is known log the address and port, like the others in handle_connect.c; the `$CONTROL/broker` commands and dynsec `setClientId` log an empty string for a missing username or client id; `LIB_ERROR()` logs `unknown error` when `dlerror()` has none; the library's CONNACK logs use its existing `SAFE_PRINT`. `test/broker/21-proxy-v2-long-tlv.py` expected the glibc text `Client (null) [(null):0]` and now expects `Client unknown [unknown:0]`. The same pattern (`%s` with `mosquitto_client_username()`) appears in the dynamic-security plugin's log calls; they are left for upstream to judge, since that plugin's admin clients normally have usernames.
 
 Proposed commit message:
 
@@ -39,7 +45,9 @@ broker: never pass NULL to %s in log messages
 glibc prints "(null)" for a NULL %s argument, but the behaviour is
 undefined and other C libraries fault. On QNX 8.0 the broker crashed when
 a bridge or a PROXY protocol client disconnected, on a will with an empty
-topic, and on $CONTROL/broker listListeners from an anonymous client.
+topic or a bad CONNECT property, on $CONTROL/broker listListeners from an
+anonymous client and on a failed plugin load; the client library crashed
+logging CONNACK before a server-assigned client id was known.
 
 Signed-off-by: NAME <EMAIL>
 ```
