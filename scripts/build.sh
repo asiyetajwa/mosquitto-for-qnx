@@ -58,3 +58,5 @@ if [ "$TARGET" = qnx ]; then CC=(qcc -Vgcc_ntox86_64 -lsocket); PT=(); else CC=(
 "${CC[@]}" -O2 -Wall -Wextra -o "$OUT/bin/rtexec" "$HERE/bench/rtexec.c"
 "${CC[@]}" -O2 -Wall -Wextra -o "$OUT/bin/spin" "$HERE/bench/spin.c" "${PT[@]}"
 echo "built mqbench, rtexec and spin for $TARGET"
+# QNX only: the process-info helper behind the minimal psutil stand-in two upstream tests need (qnx/psutil-qnx)
+if [ "$TARGET" = qnx ]; then "${CC[@]}" -O2 -Wall -Wextra -o "$OUT/bin/qnx-procinfo" "$HERE/qnx/procinfo.c"; echo "built qnx-procinfo"; fi
