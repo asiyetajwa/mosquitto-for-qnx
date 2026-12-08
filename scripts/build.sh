@@ -10,7 +10,7 @@ HERE=$(cd "$(dirname "$0")/.." && pwd)
 W=$HERE/work; SRC=$W/src; B=$W/build-$TARGET; STAGE=$W/stage-$TARGET; OUT=$HERE/out/$TARGET
 mkdir -p "$SRC" "$B" "$STAGE" "$OUT"
 JOBS=$(nproc 2>/dev/null || echo 4)
-CM=(-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$STAGE" -DCMAKE_PREFIX_PATH="$STAGE")
+CM=(-DCMAKE_BUILD_TYPE=${BUILD_TYPE:-Release} -DCMAKE_INSTALL_PREFIX="$STAGE" -DCMAKE_PREFIX_PATH="$STAGE")
 if [ "$TARGET" = qnx ]; then
   CM+=(-DCMAKE_TOOLCHAIN_FILE="$HERE/qnx/qnx-x86_64.toolchain.cmake" -DQNX_STAGE="$STAGE")
   # QNX keeps dlopen() and friends in libc and ships no libdl; CMake's OpenSSL targets still ask for -ldl, so an
