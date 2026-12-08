@@ -2,7 +2,7 @@
 
 The port is meant to live upstream, not only here. Two places take it.
 
-## 1. Eclipse Mosquitto: the one source fix
+## 1. Eclipse Mosquitto: two source fixes
 
 `patches/0002-db_dump-include-arpa-inet-for-ntohl.patch`: `apps/db_dump/db_dump.c` calls `ntohl()` without including `<arpa/inet.h>`. glibc reaches it through other headers; QNX 8.0 does not, so `mosquitto_db_dump` fails to compile on QNX. The fix includes the header on every non-Windows build. It is still needed on upstream `develop` (checked against commit 3cc4128, 2026-10-15).
 
@@ -20,11 +20,35 @@ implicit declaration of ntohl. Include it directly on non-Windows builds.
 Signed-off-by: NAME <EMAIL>
 ```
 
+`patches/0003-broker-never-pass-null-to-printf-s.patch`: the broker passes NULL strings to `%s` in log messages. glibc prints `(null)`; the C standard leaves it undefined and QNX's libc faults in `strlen()`, so on QNX the broker crashed in five upstream tests. QNX's dumper wrote a core for each crash, and the SDP's gdb traced each one to its log call:
+
+| Test | Log call | NULL argument |
+|---|---|---|
+| 06-bridge-b2br-disconnect-qos1, 06-bridge-connack-v4-error | `do_disconnect()`, src/loop.c | `context->address` (bridges have none) |
+| 21-proxy-v1-success | `do_disconnect()`, src/loop.c | `context->id` and `context->address` (not read yet) |
+| 07-will-null-topic | `will__read()`, src/handle_connect.c | `context->id` (not set yet at that point) |
+| 17-control-list-listeners | `broker__process_list_listeners()`, src/broker_control.c | `admin_username` (anonymous client) |
+
+The fix: `do_disconnect()` falls back to `unknown` for a missing address or id; `will__read()` logs the address and port like the other CONNECT protocol errors; the `$CONTROL/broker` commands log an empty username for an anonymous client. `test/broker/21-proxy-v2-long-tlv.py` expected the glibc text `Client (null) [(null):0]` and now expects `Client unknown [unknown:0]`. The same pattern (`%s` with `mosquitto_client_username()`) appears in the dynamic-security plugin's log calls; they are left for upstream to judge, since that plugin's admin clients normally have usernames.
+
+Proposed commit message:
+
+```
+broker: never pass NULL to %s in log messages
+
+glibc prints "(null)" for a NULL %s argument, but the behaviour is
+undefined and other C libraries fault. On QNX 8.0 the broker crashed when
+a bridge or a PROXY protocol client disconnected, on a will with an empty
+topic, and on $CONTROL/broker listListeners from an anonymous client.
+
+Signed-off-by: NAME <EMAIL>
+```
+
 `patches/0001-broker-use-poll-mux-on-qnx.patch` stays local: it keeps the broker on the portable poll() multiplexer on QNX, which is a choice for this port rather than an upstream bug.
 
 ## 2. qnx-ports: Mosquitto 2.1.4 for QNX users
 
-QNX's own ports collection carries Mosquitto as `qnx-ports/mosquitto` (a fork at 2.0.15, last changed 2024-11-14) built by `qnx-ports/build-files/ports/mosquitto`. This port brings it to the current stable release, 2.1.4, built from unmodified upstream source plus the one patch above, and adds what this repository proved on the target:
+QNX's own ports collection carries Mosquitto as `qnx-ports/mosquitto` (a fork at 2.0.15, last changed 2024-11-14) built by `qnx-ports/build-files/ports/mosquitto`. This port brings it to the current stable release, 2.1.4, built from unmodified upstream source plus the two fixes above, and adds what this repository proved on the target:
 
 - `qnx/qnx-x86_64.toolchain.cmake` with `CMAKE_FIND_ROOT_PATH_MODE_*` set so CMake never picks up host headers.
 - TLS and the test suite on: cJSON, CUnit and googletest built for QNX in the same pass.
