@@ -17,7 +17,16 @@ if [ "$TARGET" = qnx ]; then
   # empty archive satisfies the link without changing what the binaries use.
   mkdir -p "$STAGE/lib"
   [ -f "$STAGE/lib/libdl.a" ] || ntox86_64-ar rc "$STAGE/lib/libdl.a" 2>/dev/null || x86_64-pc-nto-qnx8.0.0-ar rc "$STAGE/lib/libdl.a"
-  CM+=(-DCMAKE_EXE_LINKER_FLAGS="-L$STAGE/lib -lsocket" -DCMAKE_SHARED_LINKER_FLAGS="-L$STAGE/lib -lsocket" -DCMAKE_MODULE_LINKER_FLAGS="-L$STAGE/lib -lsocket")
+  # HTTP API listener: libmicrohttpd (with gnutls) cross-built for QNX by the Dribble repo's qnx-mhd.yml, passed in
+  # as QNX_HTTP=<dir with lib/ and include/>. Only the stage's pkg-config files are searched, never the host's.
+  export PKG_CONFIG_LIBDIR="$STAGE/lib/pkgconfig"; mkdir -p "$PKG_CONFIG_LIBDIR"
+  if [ -n "${QNX_HTTP:-}" ]; then
+    cp -a "$QNX_HTTP"/lib/*.so* "$STAGE/lib/"; mkdir -p "$STAGE/include"; cp -a "$QNX_HTTP"/include/. "$STAGE/include/"
+    V=$(sed -n 's/^Version: *//p' "$QNX_HTTP"/lib/pkgconfig/libmicrohttpd.pc)
+    printf 'prefix=%s\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\nName: libmicrohttpd\nDescription: libmicrohttpd for QNX\nVersion: %s\nLibs: -L${libdir} -lmicrohttpd\nCflags: -I${includedir}\n' "$STAGE" "$V" > "$PKG_CONFIG_LIBDIR/libmicrohttpd.pc"
+    echo "libmicrohttpd $V for QNX from $QNX_HTTP"
+  fi
+  CM+=(-DCMAKE_EXE_LINKER_FLAGS="-L$STAGE/lib -Wl,-rpath-link,$STAGE/lib -lsocket" -DCMAKE_SHARED_LINKER_FLAGS="-L$STAGE/lib -Wl,-rpath-link,$STAGE/lib -lsocket" -DCMAKE_MODULE_LINKER_FLAGS="-L$STAGE/lib -Wl,-rpath-link,$STAGE/lib -lsocket")
 fi
 
 fetch() { # name url tag
@@ -46,6 +55,9 @@ cmake -S "$SRC/mosquitto" -B "$B/mosquitto" "${CM[@]}" -DCMAKE_INSTALL_PREFIX="$
   -DCUnit_INCLUDE_DIR="$STAGE/include" -DCUnit_LIBRARY="$(ls "$STAGE"/lib*/libcunit.a | head -1)"
 cmake --build "$B/mosquitto" -j"$JOBS" 2>&1 | grep -E "error|Error|warning: impl|Linking|Built target" | tail -60; test ${PIPESTATUS[0]} -eq 0
 cmake --install "$B/mosquitto"
+# the broker loads libmicrohttpd and gnutls at run time: ship them beside libmosquitto
+[ "$TARGET" = qnx ] && [ -n "${QNX_HTTP:-}" ] && cp -a "$QNX_HTTP"/lib/*.so* "$OUT/lib/"
+grep -q "WITH_HTTP_API" "$B/mosquitto/src/CMakeFiles/mosquitto.dir/flags.make" && echo "HTTP API: on" || echo "HTTP API: off"
 mkdir -p "$OUT/tests"
 find "$B/mosquitto/test/unit" -type f -perm -u+x -name '*-test' -exec cp {} "$OUT/tests/" \;
 cp -r "$SRC/mosquitto/test/unit/broker/files" "$OUT/tests/files"
