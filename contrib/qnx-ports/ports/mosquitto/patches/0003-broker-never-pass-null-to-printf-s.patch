@@ -1,3 +1,48 @@
+diff --git a/lib/handle_connack.c b/lib/handle_connack.c
+index 93ee81c..f8f30ee 100644
+--- a/lib/handle_connack.c
++++ b/lib/handle_connack.c
+@@ -43,7 +43,7 @@ int handle__connack(struct mosquitto *mosq)
+ 	assert(mosq);
+ 	state = mosquitto__get_state(mosq);
+ 	if(state != mosq_cs_new && state != mosq_cs_connected){
+-		log__printf(mosq, MOSQ_LOG_DEBUG, "Client %s received duplicate CONNACK", mosq->id);
++		log__printf(mosq, MOSQ_LOG_DEBUG, "Client %s received duplicate CONNACK", SAFE_PRINT(mosq->id));
+ 		return MOSQ_ERR_PROTOCOL;
+ 	}
+ 
+@@ -58,11 +58,11 @@ int handle__connack(struct mosquitto *mosq)
+ 		return rc;
+ 	}
+ 	if((mosq->protocol == mosq_p_mqtt311 || mosq->protocol == mosq_p_mqtt5) && (connect_flags & 0xFE)){
+-		log__printf(mosq, MOSQ_LOG_DEBUG, "Client %s received CONNACK with invalid connect flags (%d)", mosq->id, connect_flags);
++		log__printf(mosq, MOSQ_LOG_DEBUG, "Client %s received CONNACK with invalid connect flags (%d)", SAFE_PRINT(mosq->id), connect_flags);
+ 		return MOSQ_ERR_PROTOCOL;
+ 	}
+ 	if(mosq->clean_start && connect_flags){
+-		log__printf(mosq, MOSQ_LOG_DEBUG, "Client %s received CONNACK with session present when clean start was set", mosq->id);
++		log__printf(mosq, MOSQ_LOG_DEBUG, "Client %s received CONNACK with session present when clean start was set", SAFE_PRINT(mosq->id));
+ 		return MOSQ_ERR_PROTOCOL;
+ 	}
+ 
+@@ -79,7 +79,7 @@ int handle__connack(struct mosquitto *mosq)
+ 			 * it has replied with "unacceptable protocol version", but with a
+ 			 * v3 CONNACK. */
+ 
+-			log__printf(mosq, MOSQ_LOG_DEBUG, "Client %s received CONNACK (%d)", mosq->id, reason_code);
++			log__printf(mosq, MOSQ_LOG_DEBUG, "Client %s received CONNACK (%d)", SAFE_PRINT(mosq->id), reason_code);
+ 			callback__on_connect(mosq, MQTT_RC_UNSUPPORTED_PROTOCOL_VERSION, connect_flags, NULL);
+ 			return rc;
+ 		}else if(rc){
+@@ -111,7 +111,7 @@ int handle__connack(struct mosquitto *mosq)
+ 	mosq->msgs_out.inflight_quota = mosq->msgs_out.inflight_maximum;
+ 	message__reconnect_reset(mosq, true);
+ 
+-	log__printf(mosq, MOSQ_LOG_DEBUG, "Client %s received CONNACK (%d)", mosq->id, reason_code);
++	log__printf(mosq, MOSQ_LOG_DEBUG, "Client %s received CONNACK (%d)", SAFE_PRINT(mosq->id), reason_code);
+ 	if(reason_code == MQTT_RC_SUCCESS){
+ 		mosq->reconnects = 0;
+ 	}
 diff --git a/src/broker_control.c b/src/broker_control.c
 index 9eceea0..7da4dcb 100644
 --- a/src/broker_control.c
@@ -23,7 +68,7 @@ index 9eceea0..7da4dcb 100644
  			admin_clientid, admin_username);
  
 diff --git a/src/handle_connect.c b/src/handle_connect.c
-index 4bbc66e..a80ca67 100644
+index 4bbc66e..7bcca6e 100644
 --- a/src/handle_connect.c
 +++ b/src/handle_connect.c
 @@ -363,8 +363,8 @@ static int will__read(struct mosquitto *context, const char *clientid, struct mo
@@ -37,6 +82,28 @@ index 4bbc66e..a80ca67 100644
  		rc = MOSQ_ERR_PROTOCOL;
  		goto error_cleanup;
  	}
+@@ -612,8 +612,8 @@ static int read_and_reset_keepalive(struct mosquitto *context)
+ 	keepalive__remove(context);
+ 
+ 	if(packet__read_uint16(&context->in_packet, &(context->keepalive))){
+-		log__printf(NULL, MOSQ_LOG_INFO, "%s sent CONNECT with missing keepalive.",
+-				context->id);
++		log__printf(NULL, MOSQ_LOG_INFO, "Protocol error from %s:%d: CONNECT with missing keepalive.",
++				context->address, context->remote_port);
+ 		return MOSQ_ERR_PROTOCOL;
+ 	}
+ 	keepalive__add(context);
+@@ -835,8 +835,8 @@ static int check_additional_trailing_data(struct mosquitto *context, uint8_t pro
+ {
+ 	if(context->in_packet.pos != context->in_packet.remaining_length){
+ 		/* Surplus data at end of packet, this must be an error. */
+-		log__printf(NULL, MOSQ_LOG_INFO, "Protocol error from %s: CONNECT packet with overlong remaining length (%d:%d).",
+-				context->id, context->in_packet.pos, context->in_packet.remaining_length);
++		log__printf(NULL, MOSQ_LOG_INFO, "Protocol error from %s:%d: CONNECT packet with overlong remaining length (%d:%d).",
++				context->address, context->remote_port, context->in_packet.pos, context->in_packet.remaining_length);
+ 		if(protocol_version == PROTOCOL_VERSION_v5){
+ 			send__connack(context, 0, MQTT_RC_MALFORMED_PACKET, NULL);
+ 		}
 diff --git a/src/loop.c b/src/loop.c
 index bde8965..dc9561c 100644
 --- a/src/loop.c
