@@ -9,6 +9,9 @@ This port builds upstream [Eclipse Mosquitto](https://github.com/eclipse-mosquit
 - `0001-broker-use-poll-mux-on-qnx.patch`: the broker uses its `poll()` multiplexer on QNX.
 - `0002-db_dump-include-arpa-inet-for-ntohl.patch`: `mosquitto_db_dump` includes `<arpa/inet.h>` for `ntohl()`
   (also offered upstream).
+- `0003-broker-never-pass-null-to-printf-s.patch`: the broker never passes a NULL string to a `%s` in its log
+  messages (bridges, PROXY protocol clients, a will with an empty topic, anonymous `$CONTROL` users). glibc prints
+  `(null)` there; QNX's C library faults, so the broker crashed in these cases. Also offered upstream.
 
 Mosquitto 2.1 requires cJSON, so build the [cJSON port](../cJSON) first. With `BUILD_TESTING=ON` the
 [cunit](../cunit) and [googletest](../googletest) ports are needed as well.
