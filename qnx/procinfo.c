@@ -5,7 +5,9 @@
  * devctl(DCMD_PROC_MAPINFO), both on /proc/PID/ctl (QNX 8.0; /proc/PID/as on older releases).
  * Used by the minimal psutil stand-in (qnx/psutil-qnx) that two of Mosquitto's upstream tests need.
  */
+#define _QNX_SOURCE 1  /* EOK, devctl() and the procfs structures are QNX extensions */
 #include <devctl.h>
+#include <errno.h>
 #include <fcntl.h>
 #include <stdint.h>
 #include <stdio.h>
