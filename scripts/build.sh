@@ -11,7 +11,14 @@ W=$HERE/work; SRC=$W/src; B=$W/build-$TARGET; STAGE=$W/stage-$TARGET; OUT=$HERE/
 mkdir -p "$SRC" "$B" "$STAGE" "$OUT"
 JOBS=$(nproc 2>/dev/null || echo 4)
 CM=(-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$STAGE" -DCMAKE_PREFIX_PATH="$STAGE")
-[ "$TARGET" = qnx ] && CM+=(-DCMAKE_TOOLCHAIN_FILE="$HERE/qnx/qnx-x86_64.toolchain.cmake" -DQNX_STAGE="$STAGE")
+if [ "$TARGET" = qnx ]; then
+  CM+=(-DCMAKE_TOOLCHAIN_FILE="$HERE/qnx/qnx-x86_64.toolchain.cmake" -DQNX_STAGE="$STAGE")
+  # QNX keeps dlopen() and friends in libc and ships no libdl; CMake's OpenSSL targets still ask for -ldl, so an
+  # empty archive satisfies the link without changing what the binaries use.
+  mkdir -p "$STAGE/lib"
+  [ -f "$STAGE/lib/libdl.a" ] || ntox86_64-ar rc "$STAGE/lib/libdl.a" 2>/dev/null || x86_64-pc-nto-qnx8.0.0-ar rc "$STAGE/lib/libdl.a"
+  CM+=(-DCMAKE_EXE_LINKER_FLAGS="-L$STAGE/lib" -DCMAKE_SHARED_LINKER_FLAGS="-L$STAGE/lib" -DCMAKE_MODULE_LINKER_FLAGS="-L$STAGE/lib")
+fi
 
 fetch() { # name url tag
   [ -d "$SRC/$1" ] || git clone -q --depth 1 -b "$3" "$2" "$SRC/$1"
@@ -37,7 +44,7 @@ cmake --build "$B/googletest" -j"$JOBS" >/dev/null && cmake --install "$B/google
 cmake -S "$SRC/mosquitto" -B "$B/mosquitto" "${CM[@]}" -DCMAKE_INSTALL_PREFIX="$OUT" \
   -DWITH_TLS=ON -DWITH_TESTS=ON -DWITH_LTO=OFF -DWITH_CTRL_SHELL=OFF -DWITH_LIB_CPP=ON -DWITH_DOCS=OFF \
   -DCUnit_INCLUDE_DIR="$STAGE/include" -DCUnit_LIBRARY="$(ls "$STAGE"/lib*/libcunit.a | head -1)"
-cmake --build "$B/mosquitto" -j"$JOBS"
+cmake --build "$B/mosquitto" -j"$JOBS" 2>&1 | grep -E "error|Error|warning: impl|Linking|Built target" | tail -60; test ${PIPESTATUS[0]} -eq 0
 cmake --install "$B/mosquitto"
 mkdir -p "$OUT/tests"
 find "$B/mosquitto/test/unit" -type f -perm -u+x -name '*-test' -exec cp {} "$OUT/tests/" \;
