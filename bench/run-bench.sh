@@ -18,7 +18,7 @@ broker() { # [rtexec prio]
   "$@" "$R/sbin/mosquitto" -c $CONF > /tmp/mqbench-broker.log 2>&1 & BROKER=$!
   sleep 1
 }
-stop() { kill $BROKER $SPIN 2>/dev/null; wait $BROKER 2>/dev/null; BROKER=; SPIN=; sleep 1; }
+stop_case() { kill $BROKER $SPIN 2>/dev/null; wait $BROKER 2>/dev/null; BROKER=; SPIN=; sleep 1; }
 case_() { # name rt(0|1) neighbour(0|1) mqbench args...
   name=$1; rt=$2; nb=$3; shift 3
   pre=""; [ "$rt" = 1 ] && pre="$B/rtexec 20"
@@ -27,7 +27,7 @@ case_() { # name rt(0|1) neighbour(0|1) mqbench args...
   line=$($pre "$B/mqbench" "$@" 2>>/tmp/mqbench.err)
   echo "{\"system\":\"$SYS\",\"cpus\":$NCPU,\"case\":\"$name\",\"result\":${line:-null}}" >> "$OUT"
   echo "$name: $line"
-  stop
+  stop_case
 }
 
 echo "bench: $SYS, $NCPU cpus"
