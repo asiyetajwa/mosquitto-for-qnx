@@ -3,6 +3,8 @@
  * Prints one line: "<user_ns> <system_ns> <vms_bytes>".
  * CPU times come from devctl(DCMD_PROC_INFO) and the virtual size is the sum of the process's mappings from
  * devctl(DCMD_PROC_MAPINFO), both on /proc/PID/ctl (QNX 8.0; /proc/PID/as on older releases).
+ * Opening another process's /proc entry needs root on QNX 8.0, so the test target installs this setuid root;
+ * it keeps root only for the open().
  * Used by the minimal psutil stand-in (qnx/psutil-qnx) that two of Mosquitto's upstream tests need.
  */
 #define _QNX_SOURCE 1  /* EOK, devctl() and the procfs structures are QNX extensions */
@@ -36,6 +38,12 @@ int main(int argc, char **argv)
 	}
 	if(fd < 0){
 		perror(path);
+		return 1;
+	}
+	/* installed setuid root on the test target, because QNX 8.0 refuses an ordinary user's open of /proc/PID/ctl:
+	 * give root back as soon as the entry is open */
+	if(setuid(getuid()) != 0){
+		perror("setuid");
 		return 1;
 	}
 	if(devctl(fd, DCMD_PROC_INFO, &info, sizeof(info), NULL) != EOK){
