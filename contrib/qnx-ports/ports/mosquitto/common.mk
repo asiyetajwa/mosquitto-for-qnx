@@ -77,7 +77,7 @@ patch:
 
 mosquitto_all: patch
 	@mkdir -p build/qnx-libdl
-	@test -f build/qnx-libdl/libdl.a || $(QNX_HOST)/usr/bin/nto$(CPUVARDIR)-ar rc build/qnx-libdl/libdl.a
+	@test -f build/qnx-libdl/libdl.a || $(QNX_HOST)/usr/bin/nto$(CPU)-ar rc build/qnx-libdl/libdl.a
 	cd build && cmake $(CMAKE_ARGS) $(QNX_PROJECT_ROOT)
 	cd build && make all $(MAKE_ARGS) VERBOSE=1
 
