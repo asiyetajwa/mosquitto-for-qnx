@@ -48,5 +48,6 @@ cmake --build "$B/mosquitto" -j"$JOBS" 2>&1 | grep -E "error|Error|warning: impl
 cmake --install "$B/mosquitto"
 mkdir -p "$OUT/tests"
 find "$B/mosquitto/test/unit" -type f -perm -u+x -name '*-test' -exec cp {} "$OUT/tests/" \;
-cp -r "$SRC/mosquitto/test/unit/broker/files" "$OUT/tests/files" 2>/dev/null || true
+cp -r "$SRC/mosquitto/test/unit/broker/files" "$OUT/tests/files"
+echo "$SRC/mosquitto/test/unit/broker" > "$OUT/tests/source_dir.txt"   # the unit tests read their fixtures from this compiled-in path
 echo "built $TARGET: $(ls "$OUT/sbin" "$OUT/bin" 2>/dev/null | tr '\n' ' ')"; ls "$OUT/tests"
