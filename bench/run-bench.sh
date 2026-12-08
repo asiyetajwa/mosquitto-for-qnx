@@ -11,7 +11,7 @@ SYS=$(uname -s); NCPU=$(getconf _NPROCESSORS_ONLN 2>/dev/null || nproc 2>/dev/nu
 export LD_LIBRARY_PATH="$R/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 B=$R/bin; CONF=/tmp/mqbench.conf; LAT_N=${LAT_N:-20000}; LAT_I=${LAT_I:-500}
 # no queue limit: a throughput run must count what the broker delivers, not what its default 1000-message queue drops
-printf 'listener 1883 127.0.0.1\nallow_anonymous true\nuser root\nmax_queued_messages 0\n' > $CONF
+printf 'listener 1883 127.0.0.1\nlistener 0 /tmp/mqbench.sock\nallow_anonymous true\nuser root\nmax_queued_messages 0\n' > $CONF
 : > "$OUT"
 
 broker() { # [rtexec prio]
@@ -24,6 +24,8 @@ case_() { # name rt(0|1) neighbour(0|1) mqbench args...
   pre=""; [ "$rt" = 1 ] && pre="$B/rtexec 20"
   broker $pre
   if [ "$nb" = 1 ]; then "$B/spin" $((NCPU * 2)) 600 & SPIN=$!; sleep 1; fi
+  # on QNX, QNX's hogs samples CPU per process once a second while each throughput case runs
+  if [ "$SYS" = QNX ] && command -v hogs >/dev/null 2>&1 && [ "$1" = thr ]; then hogs -s 1 -i 4 > "$OUT.$name.hogs" 2>&1 & fi
   line=$($pre "$B/mqbench" "$@" 2>>/tmp/mqbench.err)
   echo "{\"system\":\"$SYS\",\"cpus\":$NCPU,\"case\":\"$name\",\"result\":${line:-null}}" >> "$OUT"
   echo "$name: $line"
@@ -37,4 +39,7 @@ case_ lat_neighbour_default 0 1 lat -n $LAT_N -i $LAT_I -s 64 -q 0
 case_ thr_qos0_idle     0 0 thr -n 200000 -s 64 -q 0
 case_ thr_qos1_idle     0 0 thr -n 50000 -s 64 -q 1
 case_ thr_qos0_neighbour 1 1 thr -n 200000 -s 64 -q 0
+# the same over a Unix-domain socket (port 0), to separate the TCP/IP loopback path from the broker itself
+case_ lat_idle_unix     0 0 lat -h /tmp/mqbench.sock -p 0 -n $LAT_N -i $LAT_I -s 64 -q 0
+case_ thr_qos0_idle_unix 0 0 thr -h /tmp/mqbench.sock -p 0 -n 200000 -s 64 -q 0
 cat /tmp/mqbench.err 2>/dev/null | tail -5
