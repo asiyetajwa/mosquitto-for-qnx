@@ -53,6 +53,8 @@ echo "$SRC/mosquitto/test/unit/broker" > "$OUT/tests/source_dir.txt"   # the uni
 echo "built $TARGET: $(ls "$OUT/sbin" "$OUT/bin" 2>/dev/null | tr '\n' ' ')"; ls "$OUT/tests"
 
 # The benchmark, built against the libmosquitto just installed.
-if [ "$TARGET" = qnx ]; then CC=(qcc -Vgcc_ntox86_64 -lsocket); else CC=(gcc); fi
+if [ "$TARGET" = qnx ]; then CC=(qcc -Vgcc_ntox86_64 -lsocket); PT=(); else CC=(gcc); PT=(-lpthread); fi   # threads are in libc on QNX
 "${CC[@]}" -O2 -Wall -Wextra -o "$OUT/bin/mqbench" "$HERE/bench/mqbench.c" -I"$OUT/include" -I"$STAGE/include" -L"$OUT/lib" -lmosquitto
-echo "built mqbench for $TARGET"
+"${CC[@]}" -O2 -Wall -Wextra -o "$OUT/bin/rtexec" "$HERE/bench/rtexec.c"
+"${CC[@]}" -O2 -Wall -Wextra -o "$OUT/bin/spin" "$HERE/bench/spin.c" "${PT[@]}"
+echo "built mqbench, rtexec and spin for $TARGET"
