@@ -56,7 +56,10 @@ cmake -S "$SRC/mosquitto" -B "$B/mosquitto" "${CM[@]}" -DCMAKE_INSTALL_PREFIX="$
 cmake --build "$B/mosquitto" -j"$JOBS" 2>&1 | grep -E "error|Error|warning: impl|Linking|Built target" | tail -60; test ${PIPESTATUS[0]} -eq 0
 cmake --install "$B/mosquitto"
 # the broker loads libmicrohttpd and gnutls at run time: ship them beside libmosquitto
-[ "$TARGET" = qnx ] && [ -n "${QNX_HTTP:-}" ] && cp -a "$QNX_HTTP"/lib/*.so* "$OUT/lib/"
+if [ "$TARGET" = qnx ] && [ -n "${QNX_HTTP:-}" ]; then
+  cp -a "$QNX_HTTP"/lib/*.so* "$OUT/lib/"
+  cp -aL "$QNX_TARGET"/x86_64/usr/lib/libintl.so.1 "$OUT/lib/" 2>/dev/null || echo "no libintl.so.1 in the SDP: gnutls needs it on the target"   # gnutls's gettext
+fi
 grep -q "WITH_HTTP_API" "$B/mosquitto/src/CMakeFiles/mosquitto.dir/flags.make" && echo "HTTP API: on" || echo "HTTP API: off"
 mkdir -p "$OUT/tests"
 find "$B/mosquitto/test/unit" -type f -perm -u+x -name '*-test' -exec cp {} "$OUT/tests/" \;
