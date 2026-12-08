@@ -20,7 +20,8 @@ QNX_PROJECT_ROOT ?= $(PRODUCT_ROOT)/../../
 #by default, unless it was manually re-routed to
 #a staging area by setting both INSTALL_ROOT_nto
 #and USE_INSTALL_ROOT
-MOSQUITTO_INSTALL_ROOT ?= $(INSTALL_ROOT_$(OS))
+INSTALL_ROOT ?= $(INSTALL_ROOT_$(OS))
+MOSQUITTO_INSTALL_ROOT ?= $(INSTALL_ROOT)
 
 #A prefix path to use **on the target**. Default is /usr/local
 PREFIX ?= /usr/local
@@ -47,7 +48,7 @@ CMAKE_FIND_ROOT_PATH := $(QNX_TARGET);$(QNX_TARGET)/$(CPUVARDIR);$(INSTALL_ROOT)
 CMAKE_PREFIX_PATH := $(QNX_TARGET)/$(CPUVARDIR)/$(PREFIX);$(INSTALL_ROOT)/$(CPUVARDIR)/$(PREFIX)
 CMAKE_MODULE_PATH := $(QNX_TARGET)/$(CPUVARDIR)/$(PREFIX)/lib/cmake;$(INSTALL_ROOT)/$(CPUVARDIR)/$(PREFIX)/lib/cmake
 
-#Headers from INSTALL_ROOT (cJSON) need to be made available by default
+#Headers from INSTALL_ROOT (cJSON, CUnit, googletest) need to be made available by default
 FLAGS += -I$(INSTALL_ROOT)/$(PREFIX)/include
 
 CMAKE_ARGS = -DCMAKE_TOOLCHAIN_FILE=$(PROJECT_ROOT)/qnx.nto.toolchain.cmake \
