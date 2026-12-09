@@ -1,0 +1,88 @@
+{
+  "voiceId": "nPczCjzI2devNBz1zQrb",
+  "modelId": "eleven_multilingual_v2",
+  "music": "music/mosquitto-bed.mp3",
+  "musicStart": 0,
+  "clips": [
+    {
+      "id": "hook",
+      "file": "voiceover/mosquitto/hook.mp3",
+      "seconds": 7.194127
+    },
+    {
+      "id": "old",
+      "file": "voiceover/mosquitto/old.mp3",
+      "seconds": 9.152268
+    },
+    {
+      "id": "question",
+      "file": "voiceover/mosquitto/question.mp3",
+      "seconds": 4.057415
+    },
+    {
+      "id": "title",
+      "file": "voiceover/mosquitto/title.mp3",
+      "seconds": 7.759433
+    },
+    {
+      "id": "build",
+      "file": "voiceover/mosquitto/build.mp3",
+      "seconds": 9.159909
+    },
+    {
+      "id": "suite",
+      "file": "voiceover/mosquitto/suite.mp3",
+      "seconds": 4.972676
+    },
+    {
+      "id": "crash",
+      "file": "voiceover/mosquitto/crash.mp3",
+      "seconds": 5.499864
+    },
+    {
+      "id": "dumper",
+      "file": "voiceover/mosquitto/dumper.mp3",
+      "seconds": 10.170363
+    },
+    {
+      "id": "bug",
+      "file": "voiceover/mosquitto/bug.mp3",
+      "seconds": 10.929161
+    },
+    {
+      "id": "fix",
+      "file": "voiceover/mosquitto/fix.mp3",
+      "seconds": 3.240249
+    },
+    {
+      "id": "last",
+      "file": "voiceover/mosquitto/last.mp3",
+      "seconds": 12.95873
+    },
+    {
+      "id": "all",
+      "file": "voiceover/mosquitto/all.mp3",
+      "seconds": 8.653878
+    },
+    {
+      "id": "bench",
+      "file": "voiceover/mosquitto/bench.mp3",
+      "seconds": 12.96034
+    },
+    {
+      "id": "honest",
+      "file": "voiceover/mosquitto/honest.mp3",
+      "seconds": 10.824104
+    },
+    {
+      "id": "back",
+      "file": "voiceover/mosquitto/back.mp3",
+      "seconds": 10.034626
+    },
+    {
+      "id": "close",
+      "file": "voiceover/mosquitto/close.mp3",
+      "seconds": 5.314467
+    }
+  ]
+}

@@ -92,7 +92,7 @@ export function createFilm<Id extends string>(
   const Component: React.FC<FilmProps> = ({ sceneFrames, voiceover, music, musicStart }) => {
     ensureFonts();
     const { durationInFrames } = useVideoConfig();
-    const musicLevel = voiceover.length > 0 ? 0.22 : 0.5;
+    const musicLevel = voiceover.length > 0 ? 0.07 : 0.5;
     let t = 0;
     return (
       <AbsoluteFill>

@@ -1,0 +1,596 @@
+[
+  {
+    "id": "hook",
+    "script": "We are building a safety system on QNX eight point oh, and it needed to talk to the rest of the machine over MQTT.",
+    "chosen": 3,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 7.71263,
+        "heard": "We are building a safety system on QNX 8.0, and it needed to talk to the rest of the machine over MQTT.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.753401
+      },
+      {
+        "take": 2,
+        "seconds": 6.955601,
+        "heard": "We are building a safety system on QNX 8.0, and it needed to talk to the rest of the machine over MQTT.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.501451
+      },
+      {
+        "take": 3,
+        "seconds": 7.194127,
+        "heard": "We are building a safety system on QNX 8.0, and it needed to talk to the rest of the machine over MQTT.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.407551
+      },
+      {
+        "take": 4,
+        "seconds": 7.210907,
+        "heard": "We are building a safety system on QNX 8.0, and it needed to talk to the rest of the machine over MQTT.",
+        "distance": 3,
+        "repeated": [],
+        "longestPause": 0.580045
+      }
+    ]
+  },
+  {
+    "id": "old",
+    "script": "QNX's own ports collection carried Mosquitto two point oh, several releases behind upstream, and nobody had published its test results on QNX.",
+    "chosen": 4,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 10.499025,
+        "heard": "QNX's own ports collection carried Mosquito 2.0, several releases behind upstream, and nobody had published its test results on QNX.",
+        "distance": 4,
+        "repeated": [],
+        "longestPause": 0.59839
+      },
+      {
+        "take": 2,
+        "seconds": 10.591905,
+        "heard": "QNX's own ports collection carried Mosquito 2.0, several releases behind upstream, and nobody had published its test results on QNX.",
+        "distance": 4,
+        "repeated": [],
+        "longestPause": 0.524444
+      },
+      {
+        "take": 3,
+        "seconds": 10.081066,
+        "heard": "QNX's own ports collection carried Mosquito 2.0, several releases behind upstream, and nobody had published its test results on QNX.",
+        "distance": 4,
+        "repeated": [],
+        "longestPause": 0.486372
+      },
+      {
+        "take": 4,
+        "seconds": 9.152268,
+        "heard": "QNX's own ports collection carried Mosquito 2.0, several releases behind upstream, and nobody had published its test results on QNX.",
+        "distance": 4,
+        "repeated": [],
+        "longestPause": 0.478209
+      }
+    ]
+  },
+  {
+    "id": "question",
+    "script": "So we could not answer the first question you ask of a broker. Does it work?",
+    "chosen": 1,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 4.057415,
+        "heard": "So we could not answer the first question you ask of a broker, does it work?",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.389342
+      },
+      {
+        "take": 2,
+        "seconds": 4.41576,
+        "heard": "So we could not answer the first question you ask of a broker: Does it work?",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.694399
+      }
+    ]
+  },
+  {
+    "id": "title",
+    "script": "So we brought Mosquitto two point one point four to QNX eight point oh, and ran every upstream test on a QNX target.",
+    "chosen": 2,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 8.00941,
+        "heard": "So we brought Mosquito 2.1.4 to QNX 8.0 and ran every upstream test on a QNX target.",
+        "distance": 9,
+        "repeated": [],
+        "longestPause": 0.60059
+      },
+      {
+        "take": 2,
+        "seconds": 7.759433,
+        "heard": "So we brought Mosquito 2.1.4 to QNX 8.0 and ran every upstream test on a QNX target.",
+        "distance": 9,
+        "repeated": [],
+        "longestPause": 0.286893
+      },
+      {
+        "take": 3,
+        "seconds": 7.496054,
+        "heard": "So we, we brought Mosquito 2.1.4 to QNX 8.0 and ran every upstream test on a QNX target.",
+        "distance": 10,
+        "repeated": [
+          "we"
+        ],
+        "longestPause": 0.378594
+      },
+      {
+        "take": 4,
+        "seconds": 8.13059,
+        "heard": "So we brought Mosquito 2.1.4 to QNX 8.0 and ran every upstream test on a QNX target.",
+        "distance": 9,
+        "repeated": [],
+        "longestPause": 0.631746
+      }
+    ]
+  },
+  {
+    "id": "build",
+    "script": "We cross-built it with the compiler in QNX's SDP, made a bootable QNX target with QNX's own image tool, and booted it in a virtual machine.",
+    "chosen": 1,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 9.159909,
+        "heard": "We cross-built it with the compiler in QNX's SDP, made a bootable QNX target with QNX's own image tool, and booted it in a virtual machine.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.421859
+      },
+      {
+        "take": 2,
+        "seconds": 9.820726,
+        "heard": "We cross-built it with the compiler in QNX's SDP, made a bootable QNX target with QNX's own image tool, and booted it in a virtual machine.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.476213
+      }
+    ]
+  },
+  {
+    "id": "suite",
+    "script": "Then we ran all three hundred and ninety one upstream tests on the target, one by one.",
+    "chosen": 2,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 5.390635,
+        "heard": "Then we ran all 391 upstream tests on the target, one by one.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.519161
+      },
+      {
+        "take": 2,
+        "seconds": 4.972676,
+        "heard": "Then we ran all 391 upstream tests on the target one by one.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.379751
+      },
+      {
+        "take": 3,
+        "seconds": 5.176281,
+        "heard": "Then we ran all 391 upstream tests on the target one by one.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.644785
+      },
+      {
+        "take": 4,
+        "seconds": 5.267234,
+        "heard": "Then we ran all 391 upstream tests on the target, one by one.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.423197
+      }
+    ]
+  },
+  {
+    "id": "crash",
+    "script": "The first full run passed three hundred and eleven. The broker crashed in seventeen tests.",
+    "chosen": 4,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 5.443832,
+        "heard": "The first full run passed 311. The broker crashed in 17 tests.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.622177
+      },
+      {
+        "take": 2,
+        "seconds": 5.669637,
+        "heard": "The first full run passed 311. The broker crashed in 17 tests.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.572063
+      },
+      {
+        "take": 3,
+        "seconds": 5.646372,
+        "heard": "The first full run passed 311. The broker crashed in 17 tests.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.79424
+      },
+      {
+        "take": 4,
+        "seconds": 5.499864,
+        "heard": "The first full run passed 311. The broker crashed in 17 tests.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.516735
+      }
+    ]
+  },
+  {
+    "id": "dumper",
+    "script": "QNX's dumper wrote a core file for every crash, and the SDP's debugger traced each one to the same mistake: a log message handed a null string.",
+    "chosen": 2,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 9.570227,
+        "heard": "QNX's dumper wrote a core file for every crash, and the SDP's debugger traced each one to the same mistake: a log message handed a null string.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.587483
+      },
+      {
+        "take": 2,
+        "seconds": 10.170363,
+        "heard": "QNX's dumper wrote a core file for every crash, and the SDP's debugger traced each one to the same mistake, a log message handed a null string.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.553424
+      }
+    ]
+  },
+  {
+    "id": "bug",
+    "script": "Linux prints the word null, and moves on. QNX's C library does what the standard allows, and stops. The bug was in Mosquitto on every platform. QNX found it.",
+    "chosen": 3,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 11.752902,
+        "heard": "Linux prints the word null and moves on. QNX's C library does what the standard allows and stops. The bug was in Mosquito on every platform. QNX found it.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.76
+      },
+      {
+        "take": 2,
+        "seconds": 10.90839,
+        "heard": "Linux prints the word null and moves on. QNX's C library does what the standard allows and stops. The bug was in Mosquito on every platform. QNX found it.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.634512
+      },
+      {
+        "take": 3,
+        "seconds": 10.929161,
+        "heard": "Linux prints the word null and moves on. QNX's C library does what the standard allows and stops. The bug was in Mosquitto on every platform. QNX found it.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.806576
+      },
+      {
+        "take": 4,
+        "seconds": 11.476735,
+        "heard": "Linux prints the word null and moves on. QNX's C library does what the standard allows and stops. The bug was in Mosquito on every platform. QNX found it.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.839524
+      }
+    ]
+  },
+  {
+    "id": "fix",
+    "script": "We fixed it, and three hundred and eighty one tests passed.",
+    "chosen": 1,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 3.240249,
+        "heard": "We fixed it and 381 tests passed.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0
+      },
+      {
+        "take": 2,
+        "seconds": 3.645465,
+        "heard": "We fixed it and 381 tests passed.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.566576
+      },
+      {
+        "take": 3,
+        "seconds": 3.225261,
+        "heard": "We fixed it, and 381 tests passed.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.349728
+      },
+      {
+        "take": 4,
+        "seconds": 3.463379,
+        "heard": "We fixed it and 381 tests passed.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.648707
+      }
+    ]
+  },
+  {
+    "id": "last",
+    "script": "The last ten took QNX's own tools. We built the HTTP API's libraries from QNX's port recipes, and read the broker's CPU time and memory straight from QNX's process manager.",
+    "chosen": 4,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 12.96034,
+        "heard": "The last 10 took QNX's own tools. We built the HTTP APIs libraries from QNX's port recipes and read the broker's CPU time and memory straight from QNX's process manager.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.810204
+      },
+      {
+        "take": 2,
+        "seconds": 13.773107,
+        "heard": "The last 10 took QNX's own tools. We built the HTTP API's libraries from QNX's port recipes and read the broker's CPU time and memory straight from QNX's process manager.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.88424
+      },
+      {
+        "take": 3,
+        "seconds": 13.1461,
+        "heard": "The last 10 took QNX's own tools. We built the HTTP APIs libraries from QNX's port recipes and read the broker's CPU time and memory straight from QNX's process manager.",
+        "distance": 2,
+        "repeated": [],
+        "longestPause": 0.65356
+      },
+      {
+        "take": 4,
+        "seconds": 12.95873,
+        "heard": "The last ten took QNX's own tools. We built the HTTP API's libraries from QNX's port recipes and read the broker's CPU time and memory straight from QNX's process manager.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.566463
+      }
+    ]
+  },
+  {
+    "id": "all",
+    "script": "Now all three hundred and ninety one tests pass, on QNX and on Linux. Where QNX works differently, the README says so.",
+    "chosen": 4,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 8.047619,
+        "heard": "Now all 391 tests pass on QNX and on Linux. Where QNX works differently, the READ ME says so.",
+        "distance": 7,
+        "repeated": [],
+        "longestPause": 0.376553
+      },
+      {
+        "take": 2,
+        "seconds": 8.461633,
+        "heard": "Now all 391 tests pass on QNX and on Linux. Where QNX works differently, the README says so.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.863696
+      },
+      {
+        "take": 3,
+        "seconds": 9.245147,
+        "heard": "Now all 391 tests pass on QNX and on Linux. Where QNX works differently, the README says so.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.727755
+      },
+      {
+        "take": 4,
+        "seconds": 8.653878,
+        "heard": "Now all 391 tests pass on QNX and on Linux. Where QNX works differently, the README says so.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.437188
+      }
+    ]
+  },
+  {
+    "id": "bench",
+    "script": "Then we measured it beside a neighbour that keeps every CPU busy. With the broker given its priority, one message in a thousand took under six hundred microseconds on QNX. On Linux, it took over two thousand.",
+    "chosen": 2,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 12.751587,
+        "heard": "Then we measured it beside a neighbor that keeps every CPU busy. With the broker given its priority, one message in a thousand took under 600 microseconds on QNX. On Linux, it took over 2,000.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.664195
+      },
+      {
+        "take": 2,
+        "seconds": 12.96034,
+        "heard": "Then we measured it beside a neighbor that keeps every CPU busy. With the broker given its priority, one message in a thousand took under 600 microseconds on QNX. On Linux, it took over 2,000.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.589819
+      },
+      {
+        "take": 3,
+        "seconds": 13.424739,
+        "heard": "Then we measured it beside a neighbor that keeps every CPU busy. With the broker given its priority, one message in a thousand took under 600 microseconds on QNX. On Linux, it took over 2,000.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.823515
+      },
+      {
+        "take": 4,
+        "seconds": 13.05322,
+        "heard": "Then we measured it beside a neighbor that keeps every CPU busy. With the broker given its priority, one message in a thousand took under 600 microseconds on QNX. On Linux, it took over 2,000.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.730317
+      }
+    ]
+  },
+  {
+    "id": "honest",
+    "script": "Linux moves more messages per second. QNX's hogs shows why: the network stack runs as its own process, and it is the busiest thing on the system.",
+    "chosen": 4,
+    "clean": true,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 9.527143,
+        "heard": "Linux moves more messages per second. QNX's hog shows why. The network stack runs as its own process, and it is the busiest thing on the system.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.517029
+      },
+      {
+        "take": 2,
+        "seconds": 9.981497,
+        "heard": "Linux moves more messages per second. QNX's hog shows why. The network stack runs as its own process, and it is the busiest thing on the system.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.613923
+      },
+      {
+        "take": 3,
+        "seconds": 9.460317,
+        "heard": "Linux moves more messages per second. QNX's hog shows why. The network stack runs as its own process, and it is the busiest thing on the system.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.632358
+      },
+      {
+        "take": 4,
+        "seconds": 10.824104,
+        "heard": "Linux moves more messages per second. QNX's hogs shows why. The network stack runs as its own process, and it is the busiest thing on the system.",
+        "distance": 0,
+        "repeated": [],
+        "longestPause": 0.65102
+      }
+    ]
+  },
+  {
+    "id": "back",
+    "script": "Every fix is on its way home: a pull request to Eclipse Mosquitto, and Mosquitto two point one point four for QNX's own ports collection.",
+    "chosen": 3,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 9.245147,
+        "heard": "Every fix is on its way home. A pull request to Eclipse Mosquito and Mosquito 2.1.4 for QNX's own ports collection.",
+        "distance": 7,
+        "repeated": [],
+        "longestPause": 0.538322
+      },
+      {
+        "take": 2,
+        "seconds": 8.779909,
+        "heard": "Every fix is on its way home. A pull request to Eclipse Mosquito and Mosquito 2.1.4 for QNX's own ports collection.",
+        "distance": 7,
+        "repeated": [],
+        "longestPause": 0.682313
+      },
+      {
+        "take": 3,
+        "seconds": 10.034626,
+        "heard": "Every fix is on its way home. A pull request to Eclipse Mosquitto and Mosquitto 2.1.4 for QNX's own ports collection.",
+        "distance": 5,
+        "repeated": [],
+        "longestPause": 0.868639
+      },
+      {
+        "take": 4,
+        "seconds": 8.869206,
+        "heard": "Every fix is on its way home. A pull request to Eclipse Mosquito and Mosquito 2.1.4 for QNX's own ports collection.",
+        "distance": 7,
+        "repeated": [],
+        "longestPause": 0.488639
+      }
+    ]
+  },
+  {
+    "id": "close",
+    "script": "Mosquitto for QNX. Built with QNX's tools, proven on QNX, and given back.",
+    "chosen": 4,
+    "clean": false,
+    "takes": [
+      {
+        "take": 1,
+        "seconds": 4.879796,
+        "heard": "Mosquito for QNX, built with QNX's tools, proven on QNX and given back.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.419184
+      },
+      {
+        "take": 2,
+        "seconds": 4.940612,
+        "heard": "Mosquito for QNX. Built with QNX's tools, proven on QNX and given back.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.46068
+      },
+      {
+        "take": 3,
+        "seconds": 4.890181,
+        "heard": "Mosquito for QNX. Built with QNX's tools, proven on QNX and given back.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.423515
+      },
+      {
+        "take": 4,
+        "seconds": 5.314467,
+        "heard": "Mosquito for QNX, built with QNX's tools, proven on QNX, and given back.",
+        "distance": 1,
+        "repeated": [],
+        "longestPause": 0.253787
+      }
+    ]
+  }
+]
