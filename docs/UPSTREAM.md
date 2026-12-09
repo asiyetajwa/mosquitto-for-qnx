@@ -63,7 +63,7 @@ QNX's own ports collection carries Mosquitto as `qnx-ports/mosquitto` (a fork at
 - The `-ldl` workaround: CMake's FindOpenSSL asks for libdl, which QNX does not ship (dlopen is in libc).
 - A way to run the full upstream CTest suite on a QNX target test by test (`scripts/make-target-suite.py`), with the counts this repository publishes.
 
-The proposal to qnx-ports is a pull request to `build-files` that points the Mosquitto port at upstream v2.1.4 with these changes, and an issue on `qnx-ports/mosquitto` offering the rebase. Both credit QNX's SDP 8.0, mkqnximage and the QEMU target used to verify them.
+Opened as https://github.com/qnx-ports/build-files/pull/363 (2026-12-09). The proposal to qnx-ports is a pull request to `build-files` that points the Mosquitto port at upstream v2.1.4 with these changes, and an issue on `qnx-ports/mosquitto` offering the rebase. Both credit QNX's SDP 8.0, mkqnximage and the QEMU target used to verify them.
 
 ## 3. The last ten tests: 391 of 391 on QNX 8.0 and Linux
 
