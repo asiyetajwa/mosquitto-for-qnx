@@ -2,7 +2,7 @@ Title: mosquitto: update to upstream Eclipse Mosquitto 2.1.4
 
 ## What
 
-Updates the Mosquitto port from the qnx-ports/mosquitto fork (2.0.15) to upstream Eclipse Mosquitto v2.1.4, built straight from the eclipse-mosquitto/mosquitto tag with two small patches applied by the port.
+Updates the Mosquitto port from the qnx-ports/mosquitto fork (2.0.15) to upstream Eclipse Mosquitto v2.1.4, built straight from the eclipse-mosquitto/mosquitto tag with three small patches applied by the port.
 
 - `ports/mosquitto/common.mk`: builds 2.1.x. Applies `patches/*.patch` to `QNX_PROJECT_ROOT` once (a tree that already has them is left alone), links `-lsocket`, and gives CMake's FindOpenSSL the empty `libdl.a` it asks for (dlopen() is in libc on QNX). Defines `INSTALL_ROOT` so headers of the cJSON, cunit and googletest ports are found in the sysroot. Docs, LTO and the ctrl shell are off; tests follow `BUILD_TESTING`.
 - `ports/mosquitto/patches/0001-broker-use-poll-mux-on-qnx.patch`: the broker uses its poll() multiplexer on QNX.
