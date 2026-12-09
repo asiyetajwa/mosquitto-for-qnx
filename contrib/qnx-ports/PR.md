@@ -16,6 +16,6 @@ Updates the Mosquitto port from the qnx-ports/mosquitto fork (2.0.15) to upstrea
 
 On QNX SDP 8.0 (Ubuntu 24.04 host), exactly as the updated workflow does: cJSON, cunit and googletest ports, then `BUILD_TESTING=ON make -C build-files/ports/mosquitto install` for `nto-aarch64-le` and `nto-x86_64-o`. The installed x86_64 broker, `mosquitto_pub` and `mosquitto_sub` were then run on a QNX 8.0 target (mkqnximage, QEMU/KVM), and a publish/subscribe round trip passed.
 
-With the same two patches, the upstream test suite (CUnit unit tests and the Python broker, client and library tests) has been run on a QNX 8.0 target. The results, and how to run it, are at https://github.com/asiyetajwa/mosquitto-for-qnx.
+With these patches, the full upstream test suite (391 tests: CUnit unit tests and the Python broker, client and library tests) passes 391 of 391 on a QNX 8.0 x86_64 target, with TLS, websockets and the HTTP API (libmicrohttpd built on the qnx-ports gnutls recipe). Two QNX limits are worked around in test code only and disclosed there: QNX's fixed ARG_MAX (one overlong-username check is skipped) and the absence of SO_BINDTODEVICE (bind_interface is not exercised). The results, and how to run the suite, are at https://github.com/asiyetajwa/mosquitto-for-qnx.
 
 Built for the QNX Global Hackathon (Open-Source Contribution & Ports).
