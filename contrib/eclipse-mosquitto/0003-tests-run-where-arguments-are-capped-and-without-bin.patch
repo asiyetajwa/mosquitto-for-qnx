@@ -1,0 +1,110 @@
+From ec23bcee0daa0ab8fc03384c3ae0634ad9e34087 Mon Sep 17 00:00:00 2001
+From: Brian Simiyu <foundermode.press@gmail.com>
+Date: Wed, 9 Dec 2026 00:28:08 +0000
+Subject: [PATCH 3/3] tests: run where arguments are capped and without
+ bind_interface
+
+QNX fixes ARG_MAX at 61440 bytes. 03-publish-qos1-ws-large now passes its
+payload with -f when it would not fit on the command line, and
+passwd-args skips the overlong-username case where SC_ARG_MAX is too
+small, as it does on Windows. 16-config-huge takes its Windows branch on
+QNX too, which has no SO_BINDTODEVICE for bind_interface.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013f1sAe64TqFkDagamZiBgh
+Signed-off-by: Brian Simiyu <foundermode.press@gmail.com>
+---
+ test/apps/passwd/passwd-args.py         | 11 ++++++++++-
+ test/broker/16-config-huge.py           |  4 ++--
+ test/client/03-publish-qos1-ws-large.py | 20 +++++++++++++++++++-
+ 3 files changed, 31 insertions(+), 4 deletions(-)
+
+diff --git a/test/apps/passwd/passwd-args.py b/test/apps/passwd/passwd-args.py
+index ae6a5ed..c3dde7c 100755
+--- a/test/apps/passwd/passwd-args.py
++++ b/test/apps/passwd/passwd-args.py
+@@ -37,7 +37,16 @@ do_test(["-D"], 1, response="Error: -D argument given but password file or usern
+ do_test(["-U"], 1, response="Error: -U argument given but password file missing.")
+ do_test(["-D", "pwfile", "bad-username:"], 1, response="Error: Username must not contain the ':' character.")
+ do_test(["-D", "pwfile", "bad-username\n"], 1, response="Error: Username must not contain control characters.")
+-if platform.system() != 'Windows':
++def args_fit(length):
++    if platform.system() == 'Windows':
++        return False
++    try:
++        return os.sysconf("SC_ARG_MAX") > length + 4096
++    except (AttributeError, ValueError, OSError):
++        return True
++
++# The overlong username can only be given on the command line; skip it where arguments are capped below that (QNX: 60 KiB)
++if args_fit(65536):
+     do_test(["-D", "pwfile", "a"*65536], 1, response="Error: Username must be less than 65536 characters long.")
+ 
+ do_test(["-c", "file", "username"], 2, response="Error: Passwords do not match.\n", input="not\nmatching\n")
+diff --git a/test/broker/16-config-huge.py b/test/broker/16-config-huge.py
+index 1da8af7..c461d1e 100755
+--- a/test/broker/16-config-huge.py
++++ b/test/broker/16-config-huge.py
+@@ -128,8 +128,8 @@ def write_config(filename, ports, per_listener_settings, plugver, acl_file):
+         f.write("accept_protocol_versions 3,4,5\n")
+         if platform.system() == "Darwin":
+             f.write("bind_interface lo0\n")
+-        elif platform.system() == "Windows":
+-            # bind_interface not supported
++        elif platform.system() in ("Windows", "QNX"):
++            # bind_interface not supported (no SO_BINDTODEVICE)
+             pass
+         else:
+             f.write("bind_interface lo\n")
+diff --git a/test/client/03-publish-qos1-ws-large.py b/test/client/03-publish-qos1-ws-large.py
+index 0c05138..40252d4 100755
+--- a/test/client/03-publish-qos1-ws-large.py
++++ b/test/client/03-publish-qos1-ws-large.py
+@@ -13,6 +13,12 @@ if platform.system() == 'Windows':
+     # Long command line args not supported
+     exit(0)
+ 
++def arg_max():
++    try:
++        return os.sysconf("SC_ARG_MAX")
++    except (AttributeError, ValueError, OSError):
++        return None
++
+ def do_test(proto_ver):
+     if proto_ver == 5:
+         V = 'mqttv5'
+@@ -30,11 +36,21 @@ def do_test(proto_ver):
+ 
+     ports = mosq_test.get_port(2)
+ 
++    # Where the payload does not fit on a command line (QNX limits arguments to 60 KiB), pass it in a file
++    limit = arg_max()
++    if limit is not None and limit < len(payload) + 4096:
++        payload_file = f"03-publish-qos1-ws-large-{proto_ver}.payload"
++        with open(payload_file, "w") as f:
++            f.write(payload)
++        payload_args = ['-f', payload_file]
++    else:
++        payload_args = ['-m', payload]
++
+     cmd = [mosq_paths.mosquitto_pub,
+             '-p', str(ports[0]),
+             '-q', '1',
+             '-t', '03/pub/qos1/test',
+-            '-m', payload,
++            *payload_args,
+             '-V', V,
+             '--ws'
+             ]
+@@ -66,6 +82,8 @@ def do_test(proto_ver):
+             raise RuntimeError("pub not terminated")
+         mosq_test.expect_packet(sock, "publish", publish_packet)
+         sock.close()
++    if payload_args[0] == '-f':
++        os.remove(payload_args[1])
+ 
+ 
+ do_test(proto_ver=3)
+-- 
+2.43.0
+

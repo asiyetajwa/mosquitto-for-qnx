@@ -1,0 +1,33 @@
+From 6062aa407a537aaf9ff83972fc8e13211bf664f0 Mon Sep 17 00:00:00 2001
+From: Brian Simiyu <foundermode.press@gmail.com>
+Date: Wed, 9 Dec 2026 00:28:08 +0000
+Subject: [PATCH 1/3] db_dump: include <arpa/inet.h> for ntohl()
+
+db_dump.c calls ntohl() without including <arpa/inet.h>. glibc pulls the
+declaration in through other headers, but QNX 8.0 does not, so
+mosquitto_db_dump fails to build there.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_013f1sAe64TqFkDagamZiBgh
+Signed-off-by: Brian Simiyu <foundermode.press@gmail.com>
+---
+ apps/db_dump/db_dump.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/apps/db_dump/db_dump.c b/apps/db_dump/db_dump.c
+index 9cf48c8..92b5c1d 100644
+--- a/apps/db_dump/db_dump.c
++++ b/apps/db_dump/db_dump.c
+@@ -25,6 +25,9 @@ Contributors:
+ #include <string.h>
+ #include <sys/stat.h>
+ #include <time.h>
++#ifndef WIN32
++#  include <arpa/inet.h>
++#endif
+ 
+ #include "db_dump.h"
+ #include <mosquitto_broker_internal.h>
+-- 
+2.43.0
+
