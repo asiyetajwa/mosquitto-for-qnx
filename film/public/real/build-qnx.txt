@@ -1,0 +1,27 @@
+-- The C compiler identification is QCC 12.2.0
+-- Check for working C compiler: qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- The CXX compiler identification is QCC 12.2.0
+-- Configuring done (0.4s)
+-- Generating done (0.5s)
+-- Install configuration: "RelWithDebInfo"
+-- Installing: out/qnx/lib/libmosquittopp.so.2.1.4
+-- Installing: out/qnx/lib/libmosquittopp.so.1
+-- Installing: out/qnx/lib/libmosquittopp.so
+-- Installing: out/qnx/lib/libmosquitto.so.2.1.4
+-- Installing: out/qnx/lib/libmosquitto.so.1
+-- Installing: out/qnx/lib/libmosquitto.so
+-- Installing: out/qnx/bin/mosquitto_pub
+-- Installing: out/qnx/bin/mosquitto_sub
+-- Installing: out/qnx/bin/mosquitto_rr
+-- Installing: out/qnx/sbin/mosquitto
+-- Installing: out/qnx/bin/mosquitto_db_dump
+-- Installing: out/qnx/bin/mosquitto_ctrl
+-- Installing: out/qnx/bin/mosquitto_passwd
+-- Installing: out/qnx/bin/mosquitto_signal
+-- Installing: out/qnx/lib/mosquitto_acl_file.so
+-- Installing: out/qnx/lib/mosquitto_dynamic_security.so
+-- Installing: out/qnx/lib/mosquitto_password_file.so
+-- Installing: out/qnx/lib/mosquitto_persist_sqlite.so
+-- Installing: out/qnx/lib/mosquitto_sparkplug_aware.so
+-- Installing: out/qnx/lib/pkgconfig/libmosquitto.pc
+-- Installing: out/qnx/lib/pkgconfig/libmosquittopp.pc

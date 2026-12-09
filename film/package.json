@@ -1,0 +1,23 @@
+{
+  "name": "@mosquitto-for-qnx/film",
+  "private": true,
+  "type": "module",
+  "description": "The Mosquitto for QNX film (Remotion), built from the real run outputs and the results dashboard",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "voiceover": "node scripts/takes.mjs mosquitto",
+    "render": "node scripts/render.mjs Mosquitto"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.1.1",
+    "@fontsource/outfit": "^5.1.0",
+    "@remotion/cli": "4.0.536",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.536"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "typescript": "5.9.2"
+  }
+}
