@@ -1,0 +1,8 @@
+{"system":"QNX","cpus":2,"case":"lat_idle","result":{"mode":"lat","messages":20000,"delivered":20000,"payload":64,"qos":0,"interval_us":500,"p50_us":199.2,"p99_us":360.7,"p999_us":407.7,"max_us":789.5}}
+{"system":"QNX","cpus":2,"case":"lat_neighbour","result":{"mode":"lat","messages":20000,"delivered":20000,"payload":64,"qos":0,"interval_us":500,"p50_us":97.0,"p99_us":157.0,"p999_us":495.9,"max_us":3540.3}}
+{"system":"QNX","cpus":2,"case":"lat_neighbour_default","result":{"mode":"lat","messages":20000,"delivered":20000,"payload":64,"qos":0,"interval_us":500,"p50_us":35998.5,"p99_us":48006.2,"p999_us":55993.6,"max_us":57948.5}}
+{"system":"QNX","cpus":2,"case":"thr_qos0_idle","result":{"mode":"thr","messages":200000,"delivered":200000,"payload":64,"qos":0,"seconds":5.461,"msgs_per_s":36624}}
+{"system":"QNX","cpus":2,"case":"thr_qos1_idle","result":{"mode":"thr","messages":50000,"delivered":50000,"payload":64,"qos":1,"seconds":1.902,"msgs_per_s":26288}}
+{"system":"QNX","cpus":2,"case":"thr_qos0_neighbour","result":{"mode":"thr","messages":200000,"delivered":200000,"payload":64,"qos":0,"seconds":3.415,"msgs_per_s":58568}}
+{"system":"QNX","cpus":2,"case":"lat_idle_unix","result":{"mode":"lat","messages":20000,"delivered":20000,"payload":64,"qos":0,"interval_us":500,"p50_us":178.8,"p99_us":260.6,"p999_us":296.0,"max_us":2922.1}}
+{"system":"QNX","cpus":2,"case":"thr_qos0_idle_unix","result":{"mode":"thr","messages":200000,"delivered":200000,"payload":64,"qos":0,"seconds":3.841,"msgs_per_s":52074}}

@@ -1,2 +1,13 @@
-{"suite":{"run":"48191886090","where":"QNX 8.0 x86_64 and Linux, QEMU/KVM guests on a GitHub runner"},
- "bench":{"run":"PENDING","where":"QEMU/KVM guests, 2 vCPUs and 1 GB each","setup":"setup pending","reading":"reading pending"}}
+{
+ "suite": {
+  "run": "48191886090",
+  "where": "QNX 8.0 x86_64 and Linux, QEMU/KVM guests on a GitHub runner"
+ },
+ "bench": {
+  "run": "48273885148 and 48278154569",
+  "where": "QEMU/KVM guests with 2 vCPUs and 1 GB each, QNX and Linux one after the other on the same GitHub runner, five runners",
+  "setup": "The same Mosquitto 2.1.4 build and the same benchmark (bench/mqbench.c) ran in a QNX 8.0 guest and a Linux guest, 2 vCPUs and 1 GB each, one after the other on the same GitHub runner, on five runners. Each figure is the median of the five, with the range. The neighbour is spin: two busy threads per CPU at the default priority. Three runners ran QEMU with -overcommit cpu-pm=on and two without; it made no consistent difference.",
+  "reading": "Beside a CPU-saturating neighbour, with the broker and client at SCHED_FIFO 20, QNX holds its tail: p99.9 of 594 \u00b5s against Linux's 2,044 \u00b5s, and a worst case of 3.2 ms against 5.1 ms. Idle, Linux answers faster, and it moves about five times more messages: QNX's own hogs shows io-sock, QNX's network stack, using a full CPU while the broker itself uses 7%. At the default priority QNX does what its scheduler promises and lets the neighbour run first (36 ms); on QNX the broker is given its priority, as in the SCHED_FIFO case.",
+  "config": "pooled"
+ }
+}

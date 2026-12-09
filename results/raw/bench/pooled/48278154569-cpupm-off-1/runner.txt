@@ -1,0 +1,5 @@
+CPU(s):                                  2
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      130%
+Hypervisor vendor:                       Microsoft
+QEMU_EXTRA=

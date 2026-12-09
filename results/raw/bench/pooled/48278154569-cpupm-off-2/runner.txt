@@ -1,0 +1,4 @@
+CPU(s):                                  2
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Hypervisor vendor:                       Microsoft
+QEMU_EXTRA=

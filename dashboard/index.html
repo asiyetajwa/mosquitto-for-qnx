@@ -128,7 +128,7 @@ td.q{color:var(--lime)}
 a{color:var(--ink);text-decoration-color:var(--lime);text-underline-offset:3px}
 .foot{color:var(--mute);font-size:12px;text-align:center;margin-top:16px}
 @media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid>.col:last-child{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.tab-panel{grid-template-columns:1fr;padding:12px;border-radius:28px}.rail{flex-direction:row;justify-content:center;padding:8px;border-radius:22px}.rail .sp{display:none}.grid,.prs{grid-template-columns:1fr}.grid>.col:last-child{grid-template-columns:1fr}.top{padding:12px 16px}.card{padding:18px}.pcts b{font-size:17px}}
+@media (max-width:720px){.tab-panel{grid-template-columns:1fr;padding:12px;border-radius:28px}.rail{flex-direction:row;justify-content:center;padding:8px;border-radius:22px}.rail .sp{display:none}.grid,.prs{grid-template-columns:1fr}.grid>.col:last-child{grid-template-columns:1fr}.top{padding:12px 16px}.card{padding:18px}.pcts b{font-size:17px}.tabs{gap:4px 16px;flex-wrap:wrap;justify-content:center}.tabs button{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.toggle::after{transition:none}}
 </style>
 </head>
@@ -170,7 +170,7 @@ a{color:var(--ink);text-decoration-color:var(--lime);text-underline-offset:3px}
       </div>
       <div class="col">
         <div class="card">
-          <div class="hd"><div><div class="big" id="l-big">0<small>µs</small></div><div class="sub" id="l-cap">p99 round trip on QNX 8.0</div></div>
+          <div class="hd"><div><div class="big" id="l-big">0<small>µs</small></div><div class="sub" id="l-cap">p99.9 round trip on QNX 8.0</div></div>
             <div class="seg" id="latSeg"></div></div>
           <div class="curve"><svg id="curve" aria-hidden="true"></svg></div>
           <div class="pcts" id="pcts"></div>
@@ -264,8 +264,8 @@ function lat(){
   latOn();
   const q = (B["QNX 8.0"]||{})[st.lat], l = (B["Linux"]||{})[st.lat];
   if (!q){ $("l-big").textContent = "No run"; return; }
-  $("l-big").innerHTML = `${fmt(q.p99_us)}<small>µs</small>`;
-  $("l-cap").textContent = "p99 round trip on QNX 8.0, " + {lat_neighbour:"beside a CPU-saturating neighbour, broker at SCHED_FIFO 20", lat_idle:"nothing else running", lat_neighbour_default:"beside the neighbour at default priority"}[st.lat];
+  $("l-big").innerHTML = `${fmt(q.p999_us)}<small>µs</small>`;
+  $("l-cap").textContent = "p99.9 round trip on QNX 8.0 (1 in 1,000 slower), " + {lat_neighbour:"beside a CPU-saturating neighbour, broker at SCHED_FIFO 20", lat_idle:"nothing else running", lat_neighbour_default:"beside the neighbour at default priority"}[st.lat];
   const keys = [["p50_us","p50"],["p99_us","p99"],["p999_us","p99.9"],["max_us","max"]];
   $("pcts").innerHTML = keys.map(([k,n]) => `<div><b>${fmt(q[k])} µs</b><span>${n}</span></div>`).join("");
   $("l-vs").textContent = l ? "Linux, same guest size and load: " + keys.map(([k,n]) => `${n} ${fmt(l[k])} µs`).join(", ") + "." : "";

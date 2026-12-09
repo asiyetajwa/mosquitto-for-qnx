@@ -52,7 +52,28 @@ The broker is built with TLS, websockets, persistence and the HTTP API. The HTTP
 
 ### Benchmark
 
-<!-- BENCH -->
+The same build and the same benchmark (`bench/mqbench.c`), in a QNX 8.0 guest and a Linux guest with 2 vCPUs and 1 GB each, one after the other on the same GitHub runner, on five runners. Each figure is the median of the five; `results/RESULTS.md` has the range and every case.
+
+Round trip of a 64-byte QoS 0 message, beside a neighbour that keeps every CPU busy, broker and client at SCHED_FIFO 20:
+
+| | p50 | p99 | p99.9 | Worst |
+|---|---|---|---|---|
+| QNX 8.0 | 98 µs | 157 µs | **594 µs** | **3.2 ms** |
+| Linux | 76 µs | 136 µs | 2,044 µs | 5.1 ms |
+
+Throughput, 64-byte QoS 0 messages, one publisher to one subscriber:
+
+| | Idle | Beside the neighbour |
+|---|---|---|
+| QNX 8.0 | 41,174 msg/s | 57,492 msg/s |
+| Linux | 227,385 msg/s | 222,584 msg/s |
+
+What we read from it:
+
+- **The tail is where QNX shows.** Under a CPU-saturating neighbour, one message in a thousand on QNX took 594 µs; on Linux, 2,044 µs. QNX's run-to-run spread was also tighter (p99 between 142 and 169 µs across the five runners, against 88 to 200 µs for Linux).
+- **Linux moves more messages.** QNX's own `hogs` explains why: during the QoS 0 run, `io-sock`, QNX's network stack, used a full CPU while the broker itself used 7%. On QNX the network stack runs as its own process and every socket call is a message to it, so per-message cost sits there, not in the port.
+- **Priorities are the contract.** Left at the default priority beside the neighbour, the broker on QNX waits its turn exactly as QNX's scheduler promises (36 ms median); given its priority, it answers in 98 µs. Linux's scheduler shares the CPU by default instead.
+- **Idle, Linux answers faster** (104 µs against 199 µs median). In a guest, a QNX CPU waking from idle costs more than one already running, which is why QNX is faster loaded than idle.
 
 ## How We Got To 391
 
