@@ -1,0 +1,1779 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="391"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="78"
+	timestamp="2026-12-09T00:03:56"
+	>
+	<testcase name="apps-ctrl-args" classname="apps-ctrl-args" time="0.451975" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-ctrl-broker" classname="apps-ctrl-broker" time="0.649756" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-ctrl-dynsec" classname="apps-ctrl-dynsec" time="6.05155" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-db-dump-client-stats" classname="apps-db-dump-client-stats" time="0.211436" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-db-dump-corrupt" classname="apps-db-dump-corrupt" time="0.113996" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-db-dump-json-v6-mqtt-v5-props" classname="apps-db-dump-json-v6-mqtt-v5-props" time="0.076954" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-db-dump-print-empty" classname="apps-db-dump-print-empty" time="0.120393" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-db-dump-print-v6-all" classname="apps-db-dump-print-v6-all" time="0.0911934" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-db-dump-print-v6-mqtt-v5-props" classname="apps-db-dump-print-v6-mqtt-v5-props" time="0.0942427" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-db-dump-stats" classname="apps-db-dump-stats" time="0.154167" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-db-dump-stats-current" classname="apps-db-dump-stats-current" time="0.252408" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-passwd-args" classname="apps-passwd-args" time="0.15647" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-passwd-changes" classname="apps-passwd-changes" time="1.17542" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-passwd-stdout" classname="apps-passwd-stdout" time="0.124234" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="apps-signal-args" classname="apps-signal-args" time="0.12748" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-bad-initial-packets" classname="broker-01-bad-initial-packets" time="2.8835" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-575314" classname="broker-01-connect-575314" time="2.51907" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-accept-protocol" classname="broker-01-connect-accept-protocol" time="1.48754" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-allow-anonymous" classname="broker-01-connect-allow-anonymous" time="1.1814" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-auto-id" classname="broker-01-connect-auto-id" time="1.39696" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-disconnect-v5" classname="broker-01-connect-disconnect-v5" time="0.202587" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-global-max-clients" classname="broker-01-connect-global-max-clients" time="0.175066" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-global-max-connections" classname="broker-01-connect-global-max-connections" time="0.176227" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-listener-allow-anonymous" classname="broker-01-connect-listener-allow-anonymous" time="1.0201" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-max-connections" classname="broker-01-connect-max-connections" time="0.182322" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-max-keepalive" classname="broker-01-connect-max-keepalive" time="0.274462" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-take-over" classname="broker-01-connect-take-over" time="0.180211" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-uname-no-password-denied" classname="broker-01-connect-uname-no-password-denied" time="0.276169" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-uname-or-anon" classname="broker-01-connect-uname-or-anon" time="0.909776" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-uname-password-denied-no-will" classname="broker-01-connect-uname-password-denied-no-will" time="0.286597" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-uname-password-denied" classname="broker-01-connect-uname-password-denied" time="0.29093" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-unix-socket" classname="broker-01-connect-unix-socket" time="0.176115" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-websocket-empty-frame" classname="broker-01-connect-websocket-empty-frame" time="0.217732" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-windows-line-endings" classname="broker-01-connect-windows-line-endings" time="0.185009" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-connect-zero-length-id" classname="broker-01-connect-zero-length-id" time="5.10441" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-01-plugin-connect-uname-password-denied" classname="broker-01-plugin-connect-uname-password-denied" time="0.311389" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-shared-qos0-v5" classname="broker-02-shared-qos0-v5" time="0.23479" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subhier-crash" classname="broker-02-subhier-crash" time="0.182187" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-b2c-topic-alias" classname="broker-02-subpub-b2c-topic-alias" time="0.307381" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos0-long-topic" classname="broker-02-subpub-qos0-long-topic" time="0.185584" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos0-oversize-payload" classname="broker-02-subpub-qos0-oversize-payload" time="0.490179" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos0-queued-bytes" classname="broker-02-subpub-qos0-queued-bytes" time="0.352871" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos0-send-retain" classname="broker-02-subpub-qos0-send-retain" time="0.328262" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos0-subscription-id" classname="broker-02-subpub-qos0-subscription-id" time="0.17951" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos0-topic-alias" classname="broker-02-subpub-qos0-topic-alias" time="0.219193" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos1-message-expiry-retain" classname="broker-02-subpub-qos1-message-expiry-retain" time="3.33577" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos1-message-expiry-will" classname="broker-02-subpub-qos1-message-expiry-will" time="3.87747" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos1-message-expiry" classname="broker-02-subpub-qos1-message-expiry" time="2.16609" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos1-oversize-payload" classname="broker-02-subpub-qos1-oversize-payload" time="0.429242" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos2-1322" classname="broker-02-subpub-qos2-1322" time="0.433874" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos2-max-inflight-bytes" classname="broker-02-subpub-qos2-max-inflight-bytes" time="1.19969" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos2-receive-maximum-1" classname="broker-02-subpub-qos2-receive-maximum-1" time="0.206774" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-qos2-receive-maximum-2" classname="broker-02-subpub-qos2-receive-maximum-2" time="0.246535" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subpub-recover-subscriptions" classname="broker-02-subpub-recover-subscriptions" time="0.367164" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subscribe-long-topic" classname="broker-02-subscribe-long-topic" time="0.16516" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-02-subscribe-persistence-flipflop" classname="broker-02-subscribe-persistence-flipflop" time="0.358478" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-pattern-matching" classname="broker-03-pattern-matching" time="1.1608" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-b2c-disconnect-qos1" classname="broker-03-publish-b2c-disconnect-qos1" time="0.364871" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-b2c-disconnect-qos2" classname="broker-03-publish-b2c-disconnect-qos2" time="0.352961" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-b2c-qos1-len" classname="broker-03-publish-b2c-qos1-len" time="0.803272" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-b2c-qos2-len" classname="broker-03-publish-b2c-qos2-len" time="0.829814" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-bad-flags" classname="broker-03-publish-bad-flags" time="0.165418" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-c2b-disconnect-qos2" classname="broker-03-publish-c2b-disconnect-qos2" time="0.37432" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-long-topic" classname="broker-03-publish-long-topic" time="0.324549" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-qos1-max-inflight-expire" classname="broker-03-publish-qos1-max-inflight-expire" time="2.20819" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-qos1-max-inflight" classname="broker-03-publish-qos1-max-inflight" time="0.324767" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-qos1-no-subscribers-v5" classname="broker-03-publish-qos1-no-subscribers-v5" time="0.177591" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-qos1-retain-disabled" classname="broker-03-publish-qos1-retain-disabled" time="0.273858" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-qos2-max-inflight" classname="broker-03-publish-qos2-max-inflight" time="0.285535" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-03-publish-qos2-reuse-mid" classname="broker-03-publish-qos2-reuse-mid" time="0.355072" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-04-retain-check-source-persist-diff-port" classname="broker-04-retain-check-source-persist-diff-port" time="2.19321" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-04-retain-check-source-persist" classname="broker-04-retain-check-source-persist" time="2.18554" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-04-retain-check-source" classname="broker-04-retain-check-source" time="0.642191" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-04-retain-clear-multiple" classname="broker-04-retain-clear-multiple" time="0.289428" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-04-retain-qos0-repeated" classname="broker-04-retain-qos0-repeated" time="0.512261" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-04-retain-upgrade-outgoing-qos" classname="broker-04-retain-upgrade-outgoing-qos" time="0.442586" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-05-clean-session-qos1" classname="broker-05-clean-session-qos1" time="0.280305" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-05-session-expiry-kick" classname="broker-05-session-expiry-kick" time="2.16723" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-05-session-expiry-v5" classname="broker-05-session-expiry-v5" time="8.16894" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-b2br-disconnect-qos1" classname="broker-06-bridge-b2br-disconnect-qos1" time="1.96426" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-b2br-disconnect-qos2" classname="broker-06-bridge-b2br-disconnect-qos2" time="3.94598" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-b2br-late-connection-retain" classname="broker-06-bridge-b2br-late-connection-retain" time="0.566493" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-b2br-late-connection" classname="broker-06-bridge-b2br-late-connection" time="0.380127" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-b2br-remapping" classname="broker-06-bridge-b2br-remapping" time="0.348981" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-br2b-disconnect-qos1" classname="broker-06-bridge-br2b-disconnect-qos1" time="3.47271" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-br2b-disconnect-qos2" classname="broker-06-bridge-br2b-disconnect-qos2" time="7.27858" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-br2b-remapping" classname="broker-06-bridge-br2b-remapping" time="4.35022" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-clean-session-csF-lcsF" classname="broker-06-bridge-clean-session-csF-lcsF" time="2.69339" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-clean-session-csF-lcsN" classname="broker-06-bridge-clean-session-csF-lcsN" time="2.56735" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-clean-session-csF-lcsT" classname="broker-06-bridge-clean-session-csF-lcsT" time="2.26843" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-clean-session-csT-lcsF" classname="broker-06-bridge-clean-session-csT-lcsF" time="2.96338" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-clean-session-csT-lcsN" classname="broker-06-bridge-clean-session-csT-lcsN" time="2.66262" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-clean-session-csT-lcsT" classname="broker-06-bridge-clean-session-csT-lcsT" time="2.98724" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-config-reload" classname="broker-06-bridge-config-reload" time="3.28879" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-connack-qos-not-supported" classname="broker-06-bridge-connack-qos-not-supported" time="0.369118" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-connack-retain-not-supported" classname="broker-06-bridge-connack-retain-not-supported" time="0.964145" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-connack-v4-error" classname="broker-06-bridge-connack-v4-error" time="1.35584" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-connack-v5-bad-protocol-version" classname="broker-06-bridge-connack-v5-bad-protocol-version" time="0.968864" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-connack-v5-error" classname="broker-06-bridge-connack-v5-error" time="0.164253" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-fail-persist-resend-qos1" classname="broker-06-bridge-fail-persist-resend-qos1" time="0.356232" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-fail-persist-resend-qos2" classname="broker-06-bridge-fail-persist-resend-qos2" time="0.462352" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-no-local" classname="broker-06-bridge-no-local" time="0.514039" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-outgoing-retain" classname="broker-06-bridge-outgoing-retain" time="0.881875" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-per-listener-settings" classname="broker-06-bridge-per-listener-settings" time="0.358908" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-reconnect-local-out" classname="broker-06-bridge-reconnect-local-out" time="5.7751" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-remap-receive-wildcard" classname="broker-06-bridge-remap-receive-wildcard" time="0.217249" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-06-bridge-remote-shutdown" classname="broker-06-bridge-remote-shutdown" time="0.559849" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-delay-invalid-573191" classname="broker-07-will-delay-invalid-573191" time="0.166313" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-delay-reconnect" classname="broker-07-will-delay-reconnect" time="4.1632" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-delay-recover" classname="broker-07-will-delay-recover" time="8.27738" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-delay-session-expiry" classname="broker-07-will-delay-session-expiry" time="4.1628" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-delay-session-expiry2" classname="broker-07-will-delay-session-expiry2" time="4.16301" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-delay-session-expiry-0" classname="broker-07-will-delay-session-expiry-0" time="1.16346" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-delay" classname="broker-07-will-delay" time="5.49529" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-disconnect-with-will" classname="broker-07-will-disconnect-with-will" time="0.202863" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-no-flag" classname="broker-07-will-no-flag" time="0.265995" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-null-topic" classname="broker-07-will-null-topic" time="0.264694" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-null" classname="broker-07-will-null" time="0.346228" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-oversize-payload" classname="broker-07-will-oversize-payload" time="0.746691" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-per-listener" classname="broker-07-will-per-listener" time="0.633009" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-properties" classname="broker-07-will-properties" time="0.781507" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-qos0" classname="broker-07-will-qos0" time="0.652472" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-reconnect-1273" classname="broker-07-will-reconnect-1273" time="0.366982" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-07-will-takeover" classname="broker-07-will-takeover" time="1.23345" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-bridge" classname="broker-08-ssl-bridge" time="0.368001" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-cert-auth-crl" classname="broker-08-ssl-connect-cert-auth-crl" time="0.234754" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-cert-auth-expired-allowed" classname="broker-08-ssl-connect-cert-auth-expired-allowed" time="0.221826" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-cert-auth-expired" classname="broker-08-ssl-connect-cert-auth-expired" time="0.175832" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-cert-auth-revoked" classname="broker-08-ssl-connect-cert-auth-revoked" time="0.194599" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-cert-auth-without" classname="broker-08-ssl-connect-cert-auth-without" time="0.211734" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-cert-auth" classname="broker-08-ssl-connect-cert-auth" time="0.228732" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-dhparam" classname="broker-08-ssl-connect-dhparam" time="0.240611" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-identity" classname="broker-08-ssl-connect-identity" time="0.233233" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-keylog" classname="broker-08-ssl-connect-keylog" time="0.226869" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-no-auth-wrong-ca" classname="broker-08-ssl-connect-no-auth-wrong-ca" time="0.181484" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-no-auth" classname="broker-08-ssl-connect-no-auth" time="0.226" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-connect-no-identity" classname="broker-08-ssl-connect-no-identity" time="0.19508" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-ssl-hup-disconnect" classname="broker-08-ssl-hup-disconnect" time="2.38422" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-tls-psk-bridge" classname="broker-08-tls-psk-bridge" time="0.330752" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-08-tls-psk-pub" classname="broker-08-tls-psk-pub" time="0.255719" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-acl-access-variants" classname="broker-09-acl-access-variants" time="2.14184" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-acl-change" classname="broker-09-acl-change" time="0.203548" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-acl-empty-file" classname="broker-09-acl-empty-file" time="0.365759" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-auth-bad-method" classname="broker-09-auth-bad-method" time="0.176606" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-extended-auth-change-username" classname="broker-09-extended-auth-change-username" time="0.370033" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-extended-auth-multistep-reauth" classname="broker-09-extended-auth-multistep-reauth" time="0.168126" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-extended-auth-multistep" classname="broker-09-extended-auth-multistep" time="0.17615" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-extended-auth-reauth" classname="broker-09-extended-auth-reauth" time="0.178305" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-extended-auth-single" classname="broker-09-extended-auth-single" time="0.173376" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-acl-access-variants" classname="broker-09-plugin-acl-access-variants" time="2.17052" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-acl-change" classname="broker-09-plugin-acl-change" time="0.058249" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-acl-pub" classname="broker-09-plugin-auth-acl-pub" time="0.477472" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-acl-pub-prop" classname="broker-09-plugin-auth-acl-pub-prop" time="0.0611903" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-acl-sub-denied" classname="broker-09-plugin-auth-acl-sub-denied" time="0.163598" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-acl-sub" classname="broker-09-plugin-auth-acl-sub" time="0.473023" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-context-params" classname="broker-09-plugin-auth-context-params" time="0.16702" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-defer-unpwd-fail" classname="broker-09-plugin-auth-defer-unpwd-fail" time="0.293459" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-defer-unpwd-success" classname="broker-09-plugin-auth-defer-unpwd-success" time="0.30861" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-msg-params" classname="broker-09-plugin-auth-msg-params" time="0.219189" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-unpwd-fail" classname="broker-09-plugin-auth-unpwd-fail" time="0.305132" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-unpwd-success" classname="broker-09-plugin-auth-unpwd-success" time="0.297533" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-v2-unpwd-fail" classname="broker-09-plugin-auth-v2-unpwd-fail" time="0.189786" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-v2-unpwd-success" classname="broker-09-plugin-auth-v2-unpwd-success" time="0.184308" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-v3-unpwd-fail" classname="broker-09-plugin-auth-v3-unpwd-fail" time="0.204901" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-v3-unpwd-success" classname="broker-09-plugin-auth-v3-unpwd-success" time="0.194251" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-v4-unpwd-fail" classname="broker-09-plugin-auth-v4-unpwd-fail" time="0.176463" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-v4-unpwd-success" classname="broker-09-plugin-auth-v4-unpwd-success" time="0.194216" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-v5-unpwd-fail" classname="broker-09-plugin-auth-v5-unpwd-fail" time="0.195169" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-auth-v5-unpwd-success" classname="broker-09-plugin-auth-v5-unpwd-success" time="0.190622" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-bad" classname="broker-09-plugin-bad" time="0.306652" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-change-id" classname="broker-09-plugin-change-id" time="0.21029" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-delayed-auth" classname="broker-09-plugin-delayed-auth" time="7.93689" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-evt-client-offline" classname="broker-09-plugin-evt-client-offline" time="0.228171" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-evt-message-in" classname="broker-09-plugin-evt-message-in" time="0.180586" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-evt-message-out" classname="broker-09-plugin-evt-message-out" time="0.213522" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-evt-psk-key" classname="broker-09-plugin-evt-psk-key" time="0.541505" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-evt-reload" classname="broker-09-plugin-evt-reload" time="0.27576" status="run">
+		<properties/>
+		<system-out>1
+1
+</system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-evt-subscribe" classname="broker-09-plugin-evt-subscribe" time="0.248522" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-evt-tick" classname="broker-09-plugin-evt-tick" time="0.673745" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-evt-unsubscribe" classname="broker-09-plugin-evt-unsubscribe" time="0.186291" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-load-acl" classname="broker-09-plugin-load-acl" time="0.272554" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-load-basic-auth" classname="broker-09-plugin-load-basic-auth" time="1.01853" status="run">
+		<properties/>
+		<system-out>T1
+T2
+T3
+T4
+T5
+T6
+T7
+T8
+</system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-load-extended-auth" classname="broker-09-plugin-load-extended-auth" time="0.272852" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-publish" classname="broker-09-plugin-publish" time="0.412197" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-plugin-unsupported" classname="broker-09-plugin-unsupported" time="0.0735245" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-09-pwfile-parse-invalid" classname="broker-09-pwfile-parse-invalid" time="2.13252" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-10-listener-mount-point" classname="broker-10-listener-mount-point" time="0.353129" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-11-message-expiry" classname="broker-11-message-expiry" time="7.2804" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-11-persistence-autosave-changes" classname="broker-11-persistence-autosave-changes" time="0.666009" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-11-persistent-subscription-no-local" classname="broker-11-persistent-subscription-no-local" time="0.392826" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-11-persistent-subscription" classname="broker-11-persistent-subscription" time="0.668495" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-11-pub-props" classname="broker-11-pub-props" time="0.350528" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-11-subscription-id" classname="broker-11-subscription-id" time="0.271616" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-12-prop-assigned-client-identifier" classname="broker-12-prop-assigned-client-identifier" time="0.27662" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-12-prop-maximum-packet-size-broker" classname="broker-12-prop-maximum-packet-size-broker" time="0.208384" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-12-prop-maximum-packet-size-publish-qos1" classname="broker-12-prop-maximum-packet-size-publish-qos1" time="0.205297" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-12-prop-maximum-packet-size-publish-qos2" classname="broker-12-prop-maximum-packet-size-publish-qos2" time="0.203751" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-12-prop-response-topic-correlation-data" classname="broker-12-prop-response-topic-correlation-data" time="0.202796" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-12-prop-response-topic" classname="broker-12-prop-response-topic" time="0.204274" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-12-prop-server-keepalive" classname="broker-12-prop-server-keepalive" time="0.163404" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-13-websocket-bad-origin" classname="broker-13-websocket-bad-origin" time="0.164228" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-acl" classname="broker-14-dynsec-acl" time="0.444126" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-allow-wildcard" classname="broker-14-dynsec-allow-wildcard" time="0.201077" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-anon-group" classname="broker-14-dynsec-anon-group" time="0.175537" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-auth" classname="broker-14-dynsec-auth" time="0.857463" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-client-invalid" classname="broker-14-dynsec-client-invalid" time="0.76774" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-client" classname="broker-14-dynsec-client" time="0.313401" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-config-init-env" classname="broker-14-dynsec-config-init-env" time="3.07557" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-config-init-file" classname="broker-14-dynsec-config-init-file" time="3.08267" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-config-init-random" classname="broker-14-dynsec-config-init-random" time="3.14484" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-default-access" classname="broker-14-dynsec-default-access" time="0.258118" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-delete-role" classname="broker-14-dynsec-delete-role" time="0.443864" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-disable-client" classname="broker-14-dynsec-disable-client" time="0.358988" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-group-invalid" classname="broker-14-dynsec-group-invalid" time="0.186079" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-group" classname="broker-14-dynsec-group" time="0.354031" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-modify-client" classname="broker-14-dynsec-modify-client" time="0.322644" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-modify-group" classname="broker-14-dynsec-modify-group" time="0.296814" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-modify-role" classname="broker-14-dynsec-modify-role" time="0.293463" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-plugin-invalid" classname="broker-14-dynsec-plugin-invalid" time="0.184" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-role-invalid" classname="broker-14-dynsec-role-invalid" time="0.172355" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-14-dynsec-role" classname="broker-14-dynsec-role" time="0.457361" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-16-cmd-args" classname="broker-16-cmd-args" time="0.276725" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-16-config-huge" classname="broker-16-config-huge" time="0.373743" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-16-config-includedir" classname="broker-16-config-includedir" time="0.182812" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-16-config-missing" classname="broker-16-config-missing" time="0.102581" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-16-config-parse-errors-tls-psk" classname="broker-16-config-parse-errors-tls-psk" time="0.168015" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-16-config-parse-errors-tls" classname="broker-16-config-parse-errors-tls" time="0.263983" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-16-config-parse-errors-without-tls" classname="broker-16-config-parse-errors-without-tls" time="0.604372" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-17-control-list-listeners" classname="broker-17-control-list-listeners" time="0.215267" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-17-control-list-plugins" classname="broker-17-control-list-plugins" time="0.245786" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-17-control-missing-endpoint" classname="broker-17-control-missing-endpoint" time="0.225605" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-20-sparkplug-aware" classname="broker-20-sparkplug-aware" time="0.293486" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-20-sparkplug-compliance" classname="broker-20-sparkplug-compliance" time="0.453213" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-bad-version" classname="broker-21-proxy-bad-version" time="0.123475" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v1-bad" classname="broker-21-proxy-v1-bad" time="2.39142" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v1-success" classname="broker-21-proxy-v1-success" time="0.416452" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-bad-config" classname="broker-21-proxy-v2-bad-config" time="0.107929" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-bad-header" classname="broker-21-proxy-v2-bad-header" time="0.170002" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-ipv4" classname="broker-21-proxy-v2-ipv4" time="0.189339" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-ipv6" classname="broker-21-proxy-v2-ipv6" time="0.195239" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-local" classname="broker-21-proxy-v2-local" time="0.165258" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-long-tlv" classname="broker-21-proxy-v2-long-tlv" time="0.383745" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-lost-connection" classname="broker-21-proxy-v2-lost-connection" time="0.17423" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-ssl-cipher" classname="broker-21-proxy-v2-ssl-cipher" time="0.161842" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-ssl-common-name-failure" classname="broker-21-proxy-v2-ssl-common-name-failure" time="0.803415" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-ssl-common-name-success" classname="broker-21-proxy-v2-ssl-common-name-success" time="0.170402" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-ssl-require-cert-failure" classname="broker-21-proxy-v2-ssl-require-cert-failure" time="0.386373" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-ssl-require-cert-success" classname="broker-21-proxy-v2-ssl-require-cert-success" time="0.166614" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-ssl-require-tls-failure" classname="broker-21-proxy-v2-ssl-require-tls-failure" time="0.168962" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-ssl-require-tls-success" classname="broker-21-proxy-v2-ssl-require-tls-success" time="0.181995" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-unix" classname="broker-21-proxy-v2-unix" time="0.188396" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-21-proxy-v2-websockets" classname="broker-21-proxy-v2-websockets" time="0.205972" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-22-http-api-acl" classname="broker-22-http-api-acl" time="0.231664" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-22-http-api-api" classname="broker-22-http-api-api" time="0.233504" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-22-http-api-auth" classname="broker-22-http-api-auth" time="0.209054" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-22-http-api-file" classname="broker-22-http-api-file" time="0.211881" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-22-http-api-tls" classname="broker-22-http-api-tls" time="0.256978" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-23-security-acl-file-reload" classname="broker-23-security-acl-file-reload" time="0.305258" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-23-security-password-file-reload" classname="broker-23-security-password-file-reload" time="0.322567" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-msg_sequence_test" classname="broker-msg_sequence_test" time="3.77955" status="run">
+		<properties/>
+		<system-out>1826 tests total
+1826 tests succeeded
+</system-out>
+	</testcase>
+	<testcase name="broker-15-persist-bridge-queue-persist_sqlite" classname="broker-15-persist-bridge-queue-persist_sqlite" time="0.689697" status="run">
+		<properties/>
+		<system-out>memory queue out bridge
+</system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-drop-expired-messages-persist_sqlite" classname="broker-15-persist-client-drop-expired-messages-persist_sqlite" time="1.32922" status="run">
+		<properties/>
+		<system-out>memory queue, resubscribe = False, two_subscribers = False, num_retain_messages = 0 
+memory queue, resubscribe = True, two_subscribers = False, num_retain_messages = 0 
+memory queue, resubscribe = False, two_subscribers = True, num_retain_messages = 0 
+memory queue, resubscribe = False, two_subscribers = False, num_retain_messages = 40 
+</system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-expired-session-persist_sqlite" classname="broker-15-persist-client-expired-session-persist_sqlite" time="1.7959" status="run">
+		<properties/>
+		<system-out>memory queue, resubscribe = False, two_subscribers = False, num_retain_messages = 0 
+memory queue, resubscribe = True, two_subscribers = False, num_retain_messages = 0 
+memory queue, resubscribe = False, two_subscribers = True, num_retain_messages = 0 
+memory queue, resubscribe = True, two_subscribers = True, num_retain_messages = 0 
+memory queue, resubscribe = False, two_subscribers = False, num_retain_messages = 30 
+</system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-msg-in-v3-1-1-persist_sqlite" classname="broker-15-persist-client-msg-in-v3-1-1-persist_sqlite" time="0.58201" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-msg-in-v5-0-persist_sqlite" classname="broker-15-persist-client-msg-in-v5-0-persist_sqlite" time="0.398162" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-msg-modify-acl-persist_sqlite" classname="broker-15-persist-client-msg-modify-acl-persist_sqlite" time="0.366179" status="run">
+		<properties/>
+		<system-out>memory queue
+</system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-msg-out-clear-v3-1-1-persist_sqlite" classname="broker-15-persist-client-msg-out-clear-v3-1-1-persist_sqlite" time="0.424365" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-msg-out-dup-v3-1-1-persist_sqlite" classname="broker-15-persist-client-msg-out-dup-v3-1-1-persist_sqlite" time="0.248109" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-msg-out-queue-v3-1-1-persist_sqlite" classname="broker-15-persist-client-msg-out-queue-v3-1-1-persist_sqlite" time="0.380127" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-msg-out-v3-1-1-db-persist_sqlite" classname="broker-15-persist-client-msg-out-v3-1-1-db-persist_sqlite" time="0.189887" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-msg-out-v3-1-1-persist_sqlite" classname="broker-15-persist-client-msg-out-v3-1-1-persist_sqlite" time="0.39736" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-msg-out-v5-0-persist_sqlite" classname="broker-15-persist-client-msg-out-v5-0-persist_sqlite" time="0.468724" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-v3-1-1-persist_sqlite" classname="broker-15-persist-client-v3-1-1-persist_sqlite" time="0.495278" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-v5-0-persist_sqlite" classname="broker-15-persist-client-v5-0-persist_sqlite" time="0.396667" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-will-clean-persist_sqlite" classname="broker-15-persist-client-will-clean-persist_sqlite" time="5.94591" status="run">
+		<properties/>
+		<system-out> non persistent client with will qos = 0, will_retain = 0 and will delay = 0
+ non persistent client with will qos = 1, will_retain = 0 and will delay = 0
+ non persistent client with will qos = 0, will_retain = 1 and will delay = 0
+ non persistent client with will qos = 1, will_retain = 1 and will delay = 0
+Retrying check_counts 1/5
+ non persistent client with will qos = 0, will_retain = 0 and will delay = 30
+ non persistent client with will qos = 1, will_retain = 0 and will delay = 30
+ non persistent client with will qos = 0, will_retain = 1 and will delay = 30
+ non persistent client with will qos = 1, will_retain = 1 and will delay = 30
+ non persistent client with will qos = 0, will_retain = 0 and will delay = 0 and disconnect rc = 4
+ non persistent client with will qos = 1, will_retain = 0 and will delay = 0 and disconnect rc = 4
+ non persistent client with will qos = 0, will_retain = 1 and will delay = 0 and disconnect rc = 4
+ non persistent client with will qos = 1, will_retain = 1 and will delay = 0 and ...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="broker-15-persist-client-will-persistent-persist_sqlite" classname="broker-15-persist-client-will-persistent-persist_sqlite" time="7.62566" status="run">
+		<properties/>
+		<system-out> persistent client with will qos = 0, will_retain = 0 and will delay = 0
+ persistent client with will qos = 1, will_retain = 0 and will delay = 0
+ persistent client with will qos = 0, will_retain = 1 and will delay = 0
+ persistent client with will qos = 1, will_retain = 1 and will delay = 0
+ persistent client with will qos = 0, will_retain = 0 and will delay = 30
+ persistent client with will qos = 1, will_retain = 0 and will delay = 30
+ persistent client with will qos = 0, will_retain = 1 and will delay = 30
+ persistent client with will qos = 1, will_retain = 1 and will delay = 30
+ persistent client with will qos = 0, will_retain = 0 and will delay = 0 and disconnect rc = 4
+ persistent client with will qos = 1, will_retain = 0 and will delay = 0 and disconnect rc = 4
+ persistent client with will qos = 0, will_retain = 1 and will delay = 0 and disconnect rc = 4
+Retrying check_counts 1/5
+ persistent client with will qos = 1, will_retain = 1 and will delay = 0 and disconnect rc = 4
+Retrying check_counts 1/5
+ per...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="broker-15-persist-migrate-db-persist_sqlite" classname="broker-15-persist-migrate-db-persist_sqlite" time="0.660217" status="run">
+		<properties/>
+		<system-out>db migration success test from db None
+db migration success test from db [0, 9, 0]
+db migration success test from db [1, 0, 0]
+db migration success test from db [1, 1, 0]
+db migration success test from db [1, 1, 2]
+db migration failure test for db [1, 2, 0]
+db migration failure test for db [2, 0, 0]
+</system-out>
+	</testcase>
+	<testcase name="broker-15-persist-publish-properties-v5-0-persist_sqlite" classname="broker-15-persist-publish-properties-v5-0-persist_sqlite" time="0.37361" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-retain-clear-persist_sqlite" classname="broker-15-persist-retain-clear-persist_sqlite" time="0.548725" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-retain-v3-1-1-persist_sqlite" classname="broker-15-persist-retain-v3-1-1-persist_sqlite" time="0.436636" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-retain-v5-0-persist_sqlite" classname="broker-15-persist-retain-v5-0-persist_sqlite" time="0.435606" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-subscription-v3-1-1-persist_sqlite" classname="broker-15-persist-subscription-v3-1-1-persist_sqlite" time="0.952782" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="broker-15-persist-subscription-v5-0-persist_sqlite" classname="broker-15-persist-subscription-v5-0-persist_sqlite" time="0.696366" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-argv-errors-tls-psk" classname="client-02-subscribe-argv-errors-tls-psk" time="0.0768703" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-argv-errors-tls" classname="client-02-subscribe-argv-errors-tls" time="0.115132" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-argv-errors-without-tls" classname="client-02-subscribe-argv-errors-without-tls" time="0.248323" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-env" classname="client-02-subscribe-env" time="0.966929" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-filter-out" classname="client-02-subscribe-filter-out" time="0.66089" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-format-json-properties" classname="client-02-subscribe-format-json-properties" time="0.266912" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-format-json-qos0" classname="client-02-subscribe-format-json-qos0" time="0.47312" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-format-json-qos1" classname="client-02-subscribe-format-json-qos1" time="0.477917" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-format-json-retain" classname="client-02-subscribe-format-json-retain" time="0.362198" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-format" classname="client-02-subscribe-format" time="2.55906" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-null" classname="client-02-subscribe-null" time="0.632376" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-qos1-ws" classname="client-02-subscribe-qos1-ws" time="0.988578" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-qos1" classname="client-02-subscribe-qos1" time="0.477238" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-retain-handling" classname="client-02-subscribe-retain-handling" time="0.0723885" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-02-subscribe-verbose" classname="client-02-subscribe-verbose" time="0.476211" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-argv-errors-tls-psk" classname="client-03-publish-argv-errors-tls-psk" time="0.0687173" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-argv-errors-tls" classname="client-03-publish-argv-errors-tls" time="0.0856157" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-argv-errors-without-tls" classname="client-03-publish-argv-errors-without-tls" time="0.200938" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-env" classname="client-03-publish-env" time="0.958977" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-file-empty" classname="client-03-publish-file-empty" time="0.510472" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-file" classname="client-03-publish-file" time="0.493644" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-options-file" classname="client-03-publish-options-file" time="0.494666" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-qos0-empty" classname="client-03-publish-qos0-empty" time="0.288014" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-qos1-properties" classname="client-03-publish-qos1-properties" time="0.225384" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-qos1-unix" classname="client-03-publish-qos1-unix" time="0.820766" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-qos1-ws-large" classname="client-03-publish-qos1-ws-large" time="0.703078" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-qos1-ws" classname="client-03-publish-qos1-ws" time="0.821693" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-qos1" classname="client-03-publish-qos1" time="0.399066" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-repeat" classname="client-03-publish-repeat" time="0.520885" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-socks-auth-failed" classname="client-03-publish-socks-auth-failed" time="0.0742306" status="run">
+		<properties/>
+		<system-out>microsocks not found, skipping test
+</system-out>
+	</testcase>
+	<testcase name="client-03-publish-socks-no-auth" classname="client-03-publish-socks-no-auth" time="0.0815164" status="run">
+		<properties/>
+		<system-out>microsocks not found, skipping test
+</system-out>
+	</testcase>
+	<testcase name="client-03-publish-socks" classname="client-03-publish-socks" time="0.114543" status="run">
+		<properties/>
+		<system-out>microsocks not found, skipping test
+</system-out>
+	</testcase>
+	<testcase name="client-03-publish-stdin-file" classname="client-03-publish-stdin-file" time="0.317746" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-stdin-line" classname="client-03-publish-stdin-line" time="0.836638" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-tls" classname="client-03-publish-tls" time="0.185573" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-03-publish-url" classname="client-03-publish-url" time="0.310676" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-04-rr-argv-errors-tls-psk" classname="client-04-rr-argv-errors-tls-psk" time="0.0818381" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-04-rr-argv-errors-tls" classname="client-04-rr-argv-errors-tls" time="0.10092" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-04-rr-argv-errors-without-tls" classname="client-04-rr-argv-errors-without-tls" time="0.237414" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-04-rr-env" classname="client-04-rr-env" time="1.81626" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-04-rr-qos1-ws" classname="client-04-rr-qos1-ws" time="0.95277" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-04-rr-qos1" classname="client-04-rr-qos1" time="0.732552" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="client-04-rr-retain-handling" classname="client-04-rr-retain-handling" time="0.0702926" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-con-discon-success-v5" classname="lib-01-con-discon-success-v5" time="0.0590964" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-con-discon-success" classname="lib-01-con-discon-success" time="0.0572528" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-con-discon-will-clear" classname="lib-01-con-discon-will-clear" time="0.0584432" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-con-discon-will-v5" classname="lib-01-con-discon-will-v5" time="0.0615028" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-con-discon-will" classname="lib-01-con-discon-will" time="0.0603009" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-extended-auth-continue" classname="lib-01-extended-auth-continue" time="0.0685694" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-extended-auth-failure" classname="lib-01-extended-auth-failure" time="0.0859891" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-keepalive-pingreq" classname="lib-01-keepalive-pingreq" time="8.08383" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-no-clean-session" classname="lib-01-no-clean-session" time="0.0561573" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-pre-connect-callback" classname="lib-01-pre-connect-callback" time="0.0691496" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-server-keepalive-pingreq" classname="lib-01-server-keepalive-pingreq" time="8.08252" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-unpwd-set" classname="lib-01-unpwd-set" time="0.0621889" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-will-set" classname="lib-01-will-set" time="0.0582499" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-01-will-unpwd-set" classname="lib-01-will-unpwd-set" time="0.0573951" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-02-subscribe-helper-qos2" classname="lib-02-subscribe-helper-qos2" time="0.230525" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-02-subscribe-qos0" classname="lib-02-subscribe-qos0" time="0.056402" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-02-subscribe-qos1" classname="lib-02-subscribe-qos1" time="0.218527" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-02-subscribe-qos2" classname="lib-02-subscribe-qos2" time="0.0738806" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-02-unsubscribe-multiple-v5" classname="lib-02-unsubscribe-multiple-v5" time="0.0695969" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-02-unsubscribe-v5" classname="lib-02-unsubscribe-v5" time="0.0755637" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-02-unsubscribe" classname="lib-02-unsubscribe" time="0.0755397" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-b2c-qos1-unexpected-puback" classname="lib-03-publish-b2c-qos1-unexpected-puback" time="3.38038" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-b2c-qos1" classname="lib-03-publish-b2c-qos1" time="0.069019" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-b2c-qos2-len" classname="lib-03-publish-b2c-qos2-len" time="0.0771391" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-b2c-qos2-unexpected-pubcomp" classname="lib-03-publish-b2c-qos2-unexpected-pubcomp" time="4.26561" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-b2c-qos2-unexpected-pubrel" classname="lib-03-publish-b2c-qos2-unexpected-pubrel" time="0.0569891" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-b2c-qos2" classname="lib-03-publish-b2c-qos2" time="0.0553599" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos1-disconnect" classname="lib-03-publish-c2b-qos1-disconnect" time="0.0572403" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos1-len" classname="lib-03-publish-c2b-qos1-len" time="0.0776623" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos1-receive-maximum" classname="lib-03-publish-c2b-qos1-receive-maximum" time="0.138648" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos2-disconnect" classname="lib-03-publish-c2b-qos2-disconnect" time="0.0571972" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos2-len" classname="lib-03-publish-c2b-qos2-len" time="0.075996" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos2-maximum-qos-0" classname="lib-03-publish-c2b-qos2-maximum-qos-0" time="0.0550922" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos2-maximum-qos-1" classname="lib-03-publish-c2b-qos2-maximum-qos-1" time="0.0557256" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos2-pubrec-error" classname="lib-03-publish-c2b-qos2-pubrec-error" time="0.0568882" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos2-receive-maximum-1" classname="lib-03-publish-c2b-qos2-receive-maximum-1" time="0.0572905" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos2-receive-maximum-2" classname="lib-03-publish-c2b-qos2-receive-maximum-2" time="0.221022" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-c2b-qos2" classname="lib-03-publish-c2b-qos2" time="0.0563155" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-loop" classname="lib-03-publish-loop" time="0.224256" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-qos0-no-payload" classname="lib-03-publish-qos0-no-payload" time="0.0689174" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-publish-qos0" classname="lib-03-publish-qos0" time="0.0599636" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-request-response-correlation" classname="lib-03-request-response-correlation" time="0.145106" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-03-request-response" classname="lib-03-request-response" time="0.152727" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-04-retain-qos0" classname="lib-04-retain-qos0" time="0.0580743" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-08-ssl-bad-cacert" classname="lib-08-ssl-bad-cacert" time="0.0709336" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-08-ssl-connect-cert-auth-enc" classname="lib-08-ssl-connect-cert-auth-enc" time="0.173567" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-08-ssl-connect-cert-auth" classname="lib-08-ssl-connect-cert-auth" time="0.372257" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-08-ssl-connect-no-auth" classname="lib-08-ssl-connect-no-auth" time="0.15311" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-08-ssl-connect-san" classname="lib-08-ssl-connect-san" time="0.256629" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-08-ssl-fake-cacert" classname="lib-08-ssl-fake-cacert" time="1.06169" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-09-util-topic-tokenise" classname="lib-09-util-topic-tokenise" time="0.0560033" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-11-prop-oversize-packet" classname="lib-11-prop-oversize-packet" time="0.0559783" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-11-prop-recv-qos0" classname="lib-11-prop-recv-qos0" time="0.0569854" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-11-prop-recv-qos1" classname="lib-11-prop-recv-qos1" time="0.13945" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-11-prop-recv-qos2" classname="lib-11-prop-recv-qos2" time="0.13831" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-11-prop-send-content-type" classname="lib-11-prop-send-content-type" time="0.0555914" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-11-prop-send-payload-format" classname="lib-11-prop-send-payload-format" time="0.0563396" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="lib-msg_sequence_test" classname="lib-msg_sequence_test" time="1.59639" status="run">
+		<properties/>
+		<system-out>1523 tests total
+1523 tests succeeded
+</system-out>
+	</testcase>
+	<testcase name="unit-libcommon-test" classname="unit-libcommon-test" time="0.144561" status="run">
+		<properties/>
+		<system-out>
+
+     CUnit - A unit testing framework for C - Version 3.5.5-cunity
+     http://cunit.sourceforge.net/
+
+
+
+Run Summary       -      Run    Failed  Inactive   Skipped
+     Suites       :        8         0         0         0
+     Asserts      :    34709         0       n/a       n/a
+     Tests        :       95         0         0         0
+
+Elapsed Time: 0.143(s)
+
+</system-out>
+	</testcase>
+	<testcase name="unit-bridge-topic-test" classname="unit-bridge-topic-test" time="0.00160288" status="run">
+		<properties/>
+		<system-out>
+
+     CUnit - A unit testing framework for C - Version 3.5.5-cunity
+     http://cunit.sourceforge.net/
+
+
+Suite: Bridge remap
+  Test: Remap valid ...passed
+  Test: Remap invalid ...passed
+
+Run Summary       -      Run    Failed  Inactive   Skipped
+     Suites       :        1         0         0         0
+     Asserts      :       23         0       n/a       n/a
+     Tests        :        2         0         0         0
+
+Elapsed Time: 0.000(s)
+
+</system-out>
+	</testcase>
+	<testcase name="unit-keepalive-test" classname="unit-keepalive-test" time="0.0499235" status="run">
+		<properties/>
+		<system-out>
+
+     CUnit - A unit testing framework for C - Version 3.5.5-cunity
+     http://cunit.sourceforge.net/
+
+
+Suite: Keepalive
+  Test: single client ...passed
+  Test: single client update ...passed
+  Test: keepalive &gt; max_keepalive ...passed
+  Test: 100k random clients ...passed
+
+Run Summary       -      Run    Failed  Inactive   Skipped
+     Suites       :        1         0         0         0
+     Asserts      :   100028         0       n/a       n/a
+     Tests        :        4         0         0         0
+
+Elapsed Time: 0.048(s)
+
+</system-out>
+	</testcase>
+	<testcase name="unit-persist-read-test" classname="unit-persist-read-test" time="0.00222266" status="run">
+		<properties/>
+		<system-out>
+
+     CUnit - A unit testing framework for C - Version 3.5.5-cunity
+     http://cunit.sourceforge.net/
+
+
+Suite: Persist read
+  Test: Persistence disabled ...passed
+  Test: Empty file ...passed
+  Test: Corrupt header ...passed
+  Test: Unsupported version ...passed
+  Test: v3 config ok ...passed
+  Test: v3 config bad truncated ...passed
+  Test: v3 config bad dbid ...passed
+  Test: v3 bad chunk ...passed
+  Test: v3 message store ...passed
+  Test: v3 client ...passed
+  Test: v3 client message ...passed
+  Test: v3 retain ...passed
+  Test: v3 sub ...passed
+  Test: v4 config ok ...passed
+  Test: v4 message store ...passed
+  Test: v5 client ...passed
+  Test: v5 config bad truncated ...passed
+  Test: v5 bad chunk ...passed
+  Test: v6 config ok ...passed
+  Test: v6 message store ...passed
+  Test: v6 message store+props ...passed
+  Test: v6 client ...passed
+  Test: v6 client message ...passed
+  Test: v6 client message+props ...passed
+  Test: v6 retain ...passed
+  Test: v6 sub ...passed
+  Test: v6 base msg topic 0 ...pa...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="unit-persist-write-test" classname="unit-persist-write-test" time="0.0136909" status="run">
+		<properties/>
+		<system-out>
+
+     CUnit - A unit testing framework for C - Version 3.5.5-cunity
+     http://cunit.sourceforge.net/
+
+
+Suite: Persist write
+  Test: Persistence disabled ...passed
+  Test: Empty file ...passed
+  Test: v6 config ok ...passed
+  Test: v6 message store (message has no refs) ...passed
+  Test: v6 message store + props ...passed
+  Test: v6 client ...passed
+  Test: v6 client message ...passed
+  Test: v6 client message+props ...passed
+  Test: v6 sub ...passed
+
+Run Summary       -      Run    Failed  Inactive   Skipped
+     Suites       :        1         0         0         0
+     Asserts      :       28         0       n/a       n/a
+     Tests        :        9         0         0         0
+
+Elapsed Time: 0.001(s)
+
+</system-out>
+	</testcase>
+	<testcase name="unit-subs-test" classname="unit-subs-test" time="0.00137241" status="run">
+		<properties/>
+		<system-out>
+
+     CUnit - A unit testing framework for C - Version 3.5.5-cunity
+     http://cunit.sourceforge.net/
+
+
+Suite: Subs
+  Test: Sub add single ...passed
+
+Run Summary       -      Run    Failed  Inactive   Skipped
+     Suites       :        1         0         0         0
+     Asserts      :       27         0       n/a       n/a
+     Tests        :        1         0         0         0
+
+Elapsed Time: 0.000(s)
+
+</system-out>
+	</testcase>
+	<testcase name="unit-lib-test" classname="unit-lib-test" time="0.00172658" status="run">
+		<properties/>
+		<system-out>
+
+     CUnit - A unit testing framework for C - Version 3.5.5-cunity
+     http://cunit.sourceforge.net/
+
+
+
+Run Summary       -      Run    Failed  Inactive   Skipped
+     Suites       :        5         0         0         0
+     Asserts      :    12884         0       n/a       n/a
+     Tests        :      150         0         0         0
+
+Elapsed Time: 0.000(s)
+
+</system-out>
+	</testcase>
+</testsuite>

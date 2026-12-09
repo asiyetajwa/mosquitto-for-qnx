@@ -7,8 +7,6 @@ db_dump.c calls ntohl() without including <arpa/inet.h>. glibc pulls the
 declaration in through other headers, but QNX 8.0 does not, so
 mosquitto_db_dump fails to build there.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_013f1sAe64TqFkDagamZiBgh
 Signed-off-by: Brian Simiyu <foundermode.press@gmail.com>
 ---
  apps/db_dump/db_dump.c | 3 +++

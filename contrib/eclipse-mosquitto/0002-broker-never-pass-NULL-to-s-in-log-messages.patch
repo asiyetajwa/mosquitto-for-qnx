@@ -10,8 +10,6 @@ topic or a bad CONNECT property, on $CONTROL/broker listListeners from an
 anonymous client and on a failed plugin load; the client library crashed
 logging CONNACK before a server-assigned client id was known.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_013f1sAe64TqFkDagamZiBgh
 Signed-off-by: Brian Simiyu <foundermode.press@gmail.com>
 ---
  lib/handle_connack.c                | 10 ++---

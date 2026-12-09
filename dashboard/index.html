@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mosquitto for QNX</title>
+<meta name="claude:search" content="A results dashboard for the Mosquitto MQTT broker ported to QNX 8.0: the upstream test suite on QNX and Linux, broker latency and throughput, and the fixes offered upstream. A warm taupe frosted-glass control panel with lime accents, like a smart-home tablet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, in Brian's smart-home glass design
+   IDEA a wall tablet for the broker: rooms are tabs, devices are broker features, the thermostat is the test suite
+   PICTURE the lime ring gauge of tests passed; the suite replayed like a track on the player
+   COLOUR warm taupe ground and glass, white ink, lime #c4e04e for what is on or passing
+   TYPE Outfit throughout
+   LAYOUT laptop: rail + three columns of cards; phone: tabs scroll, cards stack */
+:root{color-scheme:dark;--bg:#6f5f52;--glass:rgba(150,128,110,.42);--card:rgba(255,255,255,.085);--card2:rgba(255,255,255,.14);--line:rgba(255,255,255,.14);--ink:#fff;--mute:rgba(255,255,255,.62);--lime:#c4e04e;--bar:rgba(255,255,255,.32)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{min-height:100%;background:radial-gradient(900px 600px at 12% 18%,#b39a84 0%,transparent 60%),radial-gradient(800px 700px at 92% 85%,#4b3d33 0%,transparent 65%),linear-gradient(160deg,#9b8571,#5d4e43) #5d4e43;background-repeat:no-repeat;background-size:100% 100%}
+html,body{margin:0}
+body{min-height:100vh;color:var(--ink);font:15px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip;background:transparent;padding:clamp(12px,3vw,40px) max(3vw,12px,env(safe-area-inset-right,0px)) clamp(12px,3vw,40px) max(3vw,12px,env(safe-area-inset-left,0px))}
+.tab-panel{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;background:var(--glass);border:1px solid var(--line);border-radius:40px;padding:22px;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 30px 80px rgba(40,28,20,.35)}
+.rail{background:var(--card);border-radius:30px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0}
+.rail button{width:54px;height:54px;border-radius:18px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.rail button.on{background:var(--card2)}
+.rail button:focus-visible,.tabs button:focus-visible,.seg button:focus-visible,.cell:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.rail svg{width:24px;height:24px}
+.rail .sp{flex:1}
+.top{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:28px;padding:14px 26px}
+.tabs{display:flex;gap:clamp(18px,3vw,52px);overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs button{flex:none;font:500 clamp(22px,2.4vw,32px)/1.2 Outfit,sans-serif;color:var(--mute);background:none;border:0;padding:4px 0;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--ink)}
+.seg{display:inline-flex;background:rgba(0,0,0,.12);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{font:500 14px Outfit,sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;padding:7px 16px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:rgba(255,255,255,.16);color:var(--ink)}
+.main{display:grid;gap:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.05fr);gap:18px;align-items:stretch}
+.col>.card.fill{height:100%}
+.card{background:var(--card);border-radius:30px;padding:22px 24px}
+.col{display:flex;flex-direction:column;gap:18px}
+.col>:last-child{flex:1}
+.thr{display:flex;flex-direction:column}
+.thr .bars{flex:1}
+.thr .axis,.thr .plot{height:auto;min-height:200px}
+.player{align-content:space-between}
+h2{margin:0;font-size:21px;font-weight:500}
+.sub{color:var(--mute);font-size:13px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.toggle{width:58px;height:34px;border-radius:999px;background:rgba(255,255,255,.22);border:0;position:relative;cursor:pointer;flex:none}
+.toggle::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
+.toggle[aria-checked=true]{background:var(--lime)}
+.toggle[aria-checked=true]::after{left:28px}
+.gauge{position:relative;width:min(100%,300px);aspect-ratio:1;margin:14px auto 4px}
+.gauge svg{position:absolute;inset:0;width:100%;height:100%}
+.gauge .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge b{font-size:clamp(44px,5vw,62px);font-weight:500;line-height:1}
+.gauge b small{font-size:.45em;color:var(--mute)}
+.groups{display:grid;gap:8px;margin-top:10px}
+.groups div{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.groups b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(46px,5vw,64px);font-weight:500;line-height:1;white-space:nowrap}
+.big small{font-size:.34em;color:var(--mute);margin-left:6px}
+.curve{height:120px;margin:10px -24px 6px;position:relative}
+.curve svg{position:absolute;inset:0;width:100%;height:100%}
+.pcts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pcts div{display:grid;gap:2px}
+.pcts b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcts span{color:var(--mute);font-size:13px}
+.vs{color:var(--mute);font-size:13px;margin-top:12px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.feat{background:var(--card);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:30px;min-height:150px}
+.feat .hd{align-items:center}
+.feat svg{width:26px;height:26px}
+.feat b{font-size:19px;font-weight:500}
+.feat span{color:var(--mute);font-size:13px;display:block}
+.prs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pr{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:220px;text-decoration:none;color:var(--ink)}
+.pr .st{color:var(--mute);font-size:13px}
+.pr h3{margin:4px 0 0;font-size:24px;font-weight:500;line-height:1.15}
+.pr .sl{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.pr .knob{width:44px;height:44px;border-radius:50%;background:#fff;color:#3b3028;display:grid;place-items:center;flex:none}
+.pr .knob svg{width:20px;height:20px}
+.pr:hover h3{text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:5px}
+.bars{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;margin-top:14px}
+.axis{display:flex;flex-direction:column;justify-content:space-between;color:var(--mute);font-size:12px;text-align:right;height:200px;padding-bottom:22px}
+.plot{position:relative;height:200px;display:flex;align-items:flex-end;justify-content:space-around;gap:10px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.plot .g{display:flex;gap:6px;align-items:flex-end;height:100%;position:relative}
+.plot i{display:block;width:clamp(16px,2.4vw,34px);border-radius:12px 12px 6px 6px;background:var(--bar);position:relative}
+.plot i.q{background:var(--lime)}
+.plot i em{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;background:rgba(0,0,0,.2);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.plot .g span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:12px;white-space:nowrap}
+.legend{display:flex;gap:16px;color:var(--mute);font-size:13px;margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.player{display:grid;gap:14px}
+.now{display:flex;gap:14px;align-items:center}
+.art{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--lime),#7d8f2f);display:grid;place-items:center;color:#2f3412;font-weight:600;flex:none}
+.now b{display:block;font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.prog{height:6px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--lime);width:0}
+.times{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.ctl{display:flex;justify-content:space-between;align-items:center}
+.ctl button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ctl button.play{width:62px;height:62px;background:#fff;color:#3b3028}
+.ctl svg{width:20px;height:20px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:5px;margin-top:16px}
+.cell{aspect-ratio:1;border-radius:7px;background:var(--lime);border:0;cursor:pointer;padding:0}
+.cell.half{background:linear-gradient(135deg,var(--lime) 50%,#e57b62 50%)}
+.cell.fail{background:#e57b62}
+.cell.sel{outline:2px solid #fff;outline-offset:2px}
+.detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin-top:18px}
+.detail div{background:var(--card);border-radius:20px;padding:14px 16px}
+.detail b{display:block;font-size:18px;font-weight:500;overflow-wrap:anywhere}
+.detail span{color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--mute);font-weight:500;font-size:13px}
+td.q{color:var(--lime)}
+.note{color:var(--mute);font-size:13px;margin-top:12px;max-width:80ch}
+.list{display:grid;gap:12px;margin-top:14px}
+.list div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.list b{font-weight:500}
+.list span{color:var(--mute);font-size:14px;grid-column:1/-1}
+.list em{font-style:normal;color:var(--lime);font-size:13px;white-space:nowrap}
+a{color:var(--ink);text-decoration-color:var(--lime);text-underline-offset:3px}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:16px}
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid>.col:last-child{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.tab-panel{grid-template-columns:1fr;padding:12px;border-radius:28px}.rail{flex-direction:row;justify-content:center;padding:8px;border-radius:22px}.rail .sp{display:none}.grid,.prs{grid-template-columns:1fr}.grid>.col:last-child{grid-template-columns:1fr}.top{padding:12px 16px}.card{padding:18px}.pcts b{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.toggle::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="tab-panel">
+  <nav class="rail" aria-label="Sections">
+    <button class="on" data-go="overview" aria-label="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></button>
+    <button data-go="suite" aria-label="Test Suite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 14h9"/></svg></button>
+    <button data-go="bench" aria-label="Benchmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></button>
+    <button data-go="upstream" aria-label="Upstream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11 7"/></svg></button>
+    <div class="sp"></div>
+  </nav>
+  <div class="main">
+    <div class="top">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-go="overview" class="on">Overview</button>
+        <button role="tab" data-go="suite">Test Suite</button>
+        <button role="tab" data-go="bench">Benchmark</button>
+        <button role="tab" data-go="upstream">Upstream</button>
+      </div>
+    </div>
+
+    <section id="overview" class="grid">
+      <div class="col">
+        <div class="card fill">
+          <div class="hd"><div><h2>Upstream Tests</h2><div class="sub">Mosquitto 2.1.4, <span id="g-sys">QNX 8.0</span></div></div>
+            <button class="toggle" id="sysToggle" role="switch" aria-checked="true" aria-label="Show QNX 8.0 (on) or Linux (off)"></button></div>
+          <div class="gauge"><svg id="ring" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="v"><b id="g-pass">0</b><span class="sub" id="g-of">of 0 passed</span></div></div>
+          <div class="groups" id="groups"></div>
+          <h2 style="margin-top:26px">Target</h2>
+          <div class="groups">
+            <div><span>System</span><b>QNX 8.0 x86_64</b></div>
+            <div><span>Image</span><b>mkqnximage, QEMU/KVM</b></div>
+            <div><span>Toolchain</span><b>qcc, QNX SDP 8.0</b></div>
+            <div><span>Crash analysis</span><b>dumper, ntox86_64-gdb</b></div>
+            <div><span>CPU sampling</span><b>hogs</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <div class="hd"><div><div class="big" id="l-big">0<small>µs</small></div><div class="sub" id="l-cap">p99 round trip on QNX 8.0</div></div>
+            <div class="seg" id="latSeg"></div></div>
+          <div class="curve"><svg id="curve" aria-hidden="true"></svg></div>
+          <div class="pcts" id="pcts"></div>
+          <div class="vs" id="l-vs"></div>
+        </div>
+        <div class="prs" id="prs"></div>
+        <div class="card player">
+          <div class="now"><div class="art" id="p-art">MQ</div><div><b id="p-name">Suite replay</b><div class="sub" id="p-sub">The QNX 8.0 run, test by test</div></div></div>
+          <div><div class="prog"><i id="p-bar"></i></div><div class="times"><span id="p-t">0:00</span><span id="p-tot">0:00</span></div></div>
+          <div class="ctl">
+            <button id="p-first" aria-label="First test"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM9.5 12L19 5v14z"/></svg></button>
+            <button id="p-prev" aria-label="Previous test"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2v14H7zM10 12l8-7v14z"/></svg></button>
+            <button id="p-play" class="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path id="p-ico" d="M8 5l11 7-11 7z"/></svg></button>
+            <button id="p-next" aria-label="Next test"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 5h2v14h-2zM14 12L6 19V5z"/></svg></button>
+            <button id="p-suite" aria-label="Open in Test Suite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card"><div class="feats" id="feats"></div></div>
+        <div class="card thr">
+          <div class="hd"><h2>Throughput</h2><div class="seg" id="thrSeg"></div></div>
+          <div class="bars"><div class="axis" id="axis"></div><div class="plot" id="plot"></div></div>
+          <div class="legend"><span><i style="background:var(--lime)"></i>QNX 8.0</span><span><i style="background:var(--bar)"></i>Linux</span><span>messages per second</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="suite" class="card" hidden>
+      <div class="hd"><div><h2 id="s-title">Every Upstream Test</h2><div class="sub" id="s-sub"></div></div><div class="seg" id="grpSeg"></div></div>
+      <div class="cells" id="cells"></div>
+      <div class="detail" id="detail"></div>
+    </section>
+
+    <section id="bench" class="card" hidden>
+      <h2>Benchmark, QNX 8.0 and Linux</h2>
+      <div class="note" id="b-setup"></div>
+      <div class="scroll"><table id="latT"></table></div>
+      <div class="scroll" style="margin-top:22px"><table id="thrT"></table></div>
+      <div class="note" id="b-read"></div>
+    </section>
+
+    <section id="upstream" class="card" hidden>
+      <h2>Given Back</h2>
+      <div class="sub">Where the port's fixes went, as of 9 December 2026.</div>
+      <div class="list" id="ulist"></div>
+    </section>
+    <div class="foot" id="foot"></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+{
+const D = window.MQ_DATA, S = D.suite, B = D.bench || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const mmss = s => Math.floor(s/60) + ":" + String(Math.round(s%60)).padStart(2,"0");
+const st = {sys:"qnx", lat:"lat_neighbour", thr:"thr_qos0_idle", grp:"All", sel:0, play:false};
+const SYS = {qnx:"QNX 8.0", linux:"Linux"};
+const WORD = {pass:"Passed", fail:"Failed", timeout:"Timed out", skip:"Skipped", missing:"Not run"};
+
+function show(id){
+  ["overview","suite","bench","upstream"].forEach(s => { $(s).hidden = s !== id; });
+  document.querySelectorAll("[data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === id));
+}
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+
+function seg(el, items, key, cb){
+  el.innerHTML = items.map(([k,l]) => `<button data-k="${esc(k)}">${esc(l)}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { st[key] = b.dataset.k; cb(); });
+  return () => el.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === st[key]));
+}
+
+function gauge(){
+  const c = S[st.sys], f = c.pass / c.total, r = 82, L = 2*Math.PI*r, arc = .78;
+  const ticks = Array.from({length:44}, (_, i) => { const a = (135 + i*270/43) * Math.PI/180; return `<line x1="${100+60*Math.cos(a)}" y1="${100+60*Math.sin(a)}" x2="${100+67*Math.cos(a)}" y2="${100+67*Math.sin(a)}" stroke="rgba(255,255,255,.35)" stroke-width="1.4" stroke-linecap="round"/>`; }).join("");
+  $("ring").innerHTML = `<circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-dasharray="${L*arc} ${L}" transform="rotate(135 100 100)" stroke-linecap="round"/>` +
+    `<circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--lime)" stroke-width="10" stroke-dasharray="${L*arc*f} ${L}" transform="rotate(135 100 100)" stroke-linecap="round"/>` + ticks;
+  $("g-pass").innerHTML = `${c.pass}<small>/${c.total}</small>`;
+  $("g-of").textContent = "upstream tests passed";
+  $("g-sys").textContent = SYS[st.sys];
+  $("sysToggle").setAttribute("aria-checked", st.sys === "qnx");
+  $("groups").innerHTML = Object.entries(S.groups).map(([g,v]) => `<div><span>${esc(g)}</span><b>${v[st.sys]} / ${v.total}</b></div>`).join("");
+}
+$("sysToggle").onclick = () => { st.sys = st.sys === "qnx" ? "linux" : "qnx"; gauge(); };
+
+const LAT = [["lat_neighbour","With Load"],["lat_idle","Idle"],["lat_neighbour_default","Load, No RT"]];
+const latOn = seg($("latSeg"), LAT, "lat", lat);
+function lat(){
+  latOn();
+  const q = (B["QNX 8.0"]||{})[st.lat], l = (B["Linux"]||{})[st.lat];
+  if (!q){ $("l-big").textContent = "No run"; return; }
+  $("l-big").innerHTML = `${fmt(q.p99_us)}<small>µs</small>`;
+  $("l-cap").textContent = "p99 round trip on QNX 8.0, " + {lat_neighbour:"beside a CPU-saturating neighbour, broker at SCHED_FIFO 20", lat_idle:"nothing else running", lat_neighbour_default:"beside the neighbour at default priority"}[st.lat];
+  const keys = [["p50_us","p50"],["p99_us","p99"],["p999_us","p99.9"],["max_us","max"]];
+  $("pcts").innerHTML = keys.map(([k,n]) => `<div><b>${fmt(q[k])} µs</b><span>${n}</span></div>`).join("");
+  $("l-vs").textContent = l ? "Linux, same guest size and load: " + keys.map(([k,n]) => `${n} ${fmt(l[k])} µs`).join(", ") + "." : "";
+  const s = $("curve"), W = s.clientWidth || 400, H = s.clientHeight || 120;
+  const pts = keys.map(([k]) => Math.log10(Math.max(q[k],1))), lo = 0.8, hi = Math.max(5, ...pts);
+  const xy = pts.map((v,i) => [W*(0.06 + i*0.29), H - 14 - (v-lo)/(hi-lo)*(H-34)]);
+  let d = `M0 ${xy[0][1]+12} C ${xy[0][0]} ${xy[0][1]}, ${xy[0][0]} ${xy[0][1]}, ${xy[0][0]} ${xy[0][1]}`;
+  for (let i=1;i<xy.length;i++){ const [x0,y0]=xy[i-1],[x1,y1]=xy[i],m=(x0+x1)/2; d += ` C ${m} ${y0}, ${m} ${y1}, ${x1} ${y1}`; }
+  d += ` C ${W*.97} ${xy[3][1]}, ${W} ${xy[3][1]}, ${W} ${xy[3][1]}`;
+  s.innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="2.2"/>` + xy.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join("");
+}
+new ResizeObserver(lat).observe($("curve"));
+
+const FEATS = [
+  ["TLS",/tls|ssl|psk|-08-/,"M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"],
+  ["WebSockets",/websocket|-ws/,"M4 12a8 8 0 0 1 16 0M8 12a4 4 0 0 1 8 0M12 12v8"],
+  ["HTTP API",/http/,"M4 6h16v12H4zM4 10h16M8 14h3"],
+  ["Persistence",/persist|db-dump/,"M5 6c0-2 14-2 14 0v12c0 2-14 2-14 0zM5 6c0 2 14 2 14 0M5 12c0 2 14 2 14 0"]];
+function feats(){
+  $("feats").innerHTML = FEATS.map(([n,pre,p]) => {
+    const t = S.tests.filter(x => pre.test(x.name)), ok = t.filter(x => x.qnx === "pass").length;
+    return `<div class="feat"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${p}"/></svg><span class="toggle" role="img" aria-label="${ok===t.length?"All passing":"Not all passing"}" aria-checked="${ok===t.length}" style="width:48px;height:28px;transform:scale(.9)"></span></div><div><b>${esc(n)}</b><span>${ok} of ${t.length} tests pass on QNX</span></div></div>`;
+  }).join("");
+}
+
+const THR = [["thr_qos0_idle","QoS 0"],["thr_qos1_idle","QoS 1"],["thr_qos0_neighbour","Loaded"],["thr_qos0_idle_unix","Unix"]];
+const thrOn = seg($("thrSeg"), THR, "thr", thr);
+function thr(){
+  thrOn();
+  const rows = THR.map(([k,l]) => [l, (B["QNX 8.0"]||{})[k], (B["Linux"]||{})[k], k]);
+  const max = Math.max(1, ...rows.flatMap(r => [r[1]?.msgs_per_s||0, r[2]?.msgs_per_s||0]));
+  const top = Math.ceil(max/100000)*100000 || 100000;
+  $("axis").innerHTML = [1,.75,.5,.25,0].map(f => `<span>${fmt(top*f/1000)}k</span>`).join("");
+  $("plot").innerHTML = rows.map(([l,q,x,k]) => `<div class="g"><i class="q" style="height:${(q?.msgs_per_s||0)/top*100}%">${k===st.thr && q ? `<em>${fmt(q.msgs_per_s/1000)}k</em>`:""}</i><i style="height:${(x?.msgs_per_s||0)/top*100}%">${k===st.thr && x ? `<em>${fmt(x.msgs_per_s/1000)}k</em>`:""}</i><span>${esc(l)}</span></div>`).join("");
+}
+
+const PRS = [
+  ["Open","Eclipse Mosquitto","#3852","https://github.com/eclipse-mosquitto/mosquitto/pull/3852","3 signed-off fixes"],
+  ["Open","QNX Ports","#363","https://github.com/qnx-ports/build-files/pull/363","Port 2.0.15 to 2.1.4"]];
+$("prs").innerHTML = PRS.map(([s,n,num,u,w]) => `<a class="card pr" href="${u}"><div><div class="st">${s}</div><h3>${n}<br>${num}</h3></div><div class="sl"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v8M18 16V9a3 3 0 0 0-3-3h-4"/></svg></span><span>${esc(w)}</span></div></a>`).join("");
+
+/* suite replay: the QNX run's tests in order, at 40x speed */
+const T = S.tests, total = T.reduce((a,t) => a + (t.qnx_s||0), 0);
+let timer = null, t0 = 0;
+const before = T.map((t,i) => T.slice(0,i).reduce((a,x) => a + (x.qnx_s||0), 0));
+function playerShow(){
+  const t = T[st.sel];
+  $("p-name").textContent = t.name;
+  $("p-sub").textContent = `${t.group}, ${t.qnx === "pass" ? "passed" : t.qnx} on QNX 8.0, test ${st.sel+1} of ${T.length}`;
+  $("p-art").textContent = t.group.slice(0,2);
+  $("p-bar").style.width = (before[st.sel] + (t.qnx_s||0)) / total * 100 + "%";
+  $("p-t").textContent = mmss(before[st.sel] + (t.qnx_s||0));
+  $("p-tot").textContent = mmss(total);
+}
+function step(d){ st.sel = (st.sel + d + T.length) % T.length; playerShow(); }
+function setPlay(p){
+  st.play = p; clearInterval(timer);
+  $("p-ico").setAttribute("d", p ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5l11 7-11 7z");
+  $("p-play").setAttribute("aria-label", p ? "Pause" : "Play");
+  if (p) timer = setInterval(() => { if (st.sel === T.length-1) setPlay(false); else step(1); }, 120);
+}
+$("p-play").onclick = () => setPlay(!st.play);
+$("p-next").onclick = () => step(1);
+$("p-prev").onclick = () => step(-1);
+$("p-first").onclick = () => { st.sel = 0; playerShow(); };
+$("p-suite").onclick = () => { show("suite"); cells(); };
+
+const grps = ["All", ...Object.keys(S.groups)];
+const grpOn = seg($("grpSeg"), grps.map(g => [g,g]), "grp", cells);
+function cells(){
+  grpOn();
+  const list = T.map((t,i) => [t,i]).filter(([t]) => st.grp === "All" || t.group === st.grp);
+  $("s-sub").textContent = `${list.filter(([t]) => t.qnx==="pass").length} of ${list.length} pass on QNX 8.0, ${list.filter(([t]) => t.linux==="pass").length} on Linux. Select a test.`;
+  $("cells").innerHTML = list.map(([t,i]) => `<button class="cell ${t.qnx!=="pass"&&t.linux!=="pass"?"fail":(t.qnx!=="pass"||t.linux!=="pass")?"half":""} ${i===st.sel?"sel":""}" data-i="${i}" aria-label="${esc(t.name)}" title="${esc(t.name)}"></button>`).join("");
+  $("cells").querySelectorAll(".cell").forEach(b => b.onclick = () => { st.sel = +b.dataset.i; cells(); playerShow(); });
+  const t = T[st.sel];
+  $("detail").innerHTML = `<div><b>${esc(t.name)}</b><span>${esc(t.group)}</span></div><div><b>${esc(WORD[t.qnx]||t.qnx)}</b><span>QNX 8.0, ${t.qnx_s ?? "?"} s</span></div><div><b>${esc(WORD[t.linux]||t.linux)}</b><span>Linux, ${t.linux_s ?? "?"} s</span></div>`;
+}
+
+function bench(){
+  const q = B["QNX 8.0"]||{}, l = B["Linux"]||{};
+  const L = [["lat_idle","Idle, TCP loopback"],["lat_idle_unix","Idle, Unix socket"],["lat_neighbour","Neighbour, SCHED_FIFO 20"],["lat_neighbour_default","Neighbour, default priority"]];
+  $("latT").innerHTML = `<tr><th>Round trip, 64 bytes, QoS 0</th><th>System</th><th>p50 µs</th><th>p99 µs</th><th>p99.9 µs</th><th>Max µs</th></tr>` +
+    L.flatMap(([k,n]) => [["QNX 8.0",q[k]],["Linux",l[k]]].filter(r => r[1]).map(([s,r],j) => `<tr><td>${j?"":esc(n)}</td><td>${s}</td>${["p50_us","p99_us","p999_us","max_us"].map(x => `<td class="${s==="QNX 8.0"?"q":""}">${fmt(r[x])}</td>`).join("")}</tr>`)).join("");
+  const R = [["thr_qos0_idle","QoS 0, idle"],["thr_qos1_idle","QoS 1, idle"],["thr_qos0_neighbour","QoS 0, neighbour, SCHED_FIFO 20"],["thr_qos0_idle_unix","QoS 0, idle, Unix socket"]];
+  $("thrT").innerHTML = `<tr><th>Throughput, 64 bytes</th><th>System</th><th>Messages</th><th>Per second</th></tr>` +
+    R.flatMap(([k,n]) => [["QNX 8.0",q[k]],["Linux",l[k]]].filter(r => r[1]).map(([s,r],j) => `<tr><td>${j?"":esc(n)}</td><td>${s}</td><td>${fmt(r.delivered)}</td><td class="${s==="QNX 8.0"?"q":""}">${fmt(r.msgs_per_s)}</td></tr>`)).join("");
+  $("b-setup").textContent = D.runs.bench.setup;
+  $("b-read").textContent = D.runs.bench.reading;
+}
+
+const UP = [
+  ["Eclipse Mosquitto pull request #3852","https://github.com/eclipse-mosquitto/mosquitto/pull/3852","Open","Three signed-off fixes on the fixes branch: db_dump includes <arpa/inet.h> for ntohl(); the broker never passes NULL to %s in log messages (it crashed on QNX in bridges, PROXY clients, wills, $CONTROL and plugin loads); tests that respect a small ARG_MAX and run without SO_BINDTODEVICE."],
+  ["QNX Ports pull request #363","https://github.com/qnx-ports/build-files/pull/363","Open","QNX's own Mosquitto port moves from the 2.0.15 fork to upstream 2.1.4, built from the release tag with the patches above, TLS and tests on; the CUnit port now installs its headers."],
+  ["gnutls with ALPN for QNX","https://github.com/qnx-ports/build-files/tree/main/ports/gnutls","Proposed","The qnx-ports gnutls recipe turns ALPN off, so libmicrohttpd cannot link. With ALPN on, Mosquitto's HTTP API runs on QNX and its five tests pass."]];
+$("ulist").innerHTML = UP.map(([n,u,s,w]) => `<div><b><a href="${u}">${esc(n)}</a></b><em>${esc(s)}</em><span>${esc(w)}</span></div>`).join("");
+$("foot").textContent = `Test suite: CI run ${D.runs.suite.run}, ${D.runs.suite.where}. Benchmark: CI run ${D.runs.bench.run}. Every figure is read from the run outputs by scripts/collect.py. Built for the QNX Global Hackathon.`;
+
+gauge(); lat(); feats(); thr(); playerShow(); cells(); bench();
+}
+</script>
+</body>
+</html>
