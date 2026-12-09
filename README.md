@@ -6,7 +6,7 @@ Eclipse Mosquitto 2.1.4, the MQTT broker, built and verified on QNX 8.0 with QNX
 
 ## Why We Built It
 
-We build Safety Island, a 1 kHz safety loop on QNX 8.0, and needed it to talk to the rest of the vehicle over MQTT. When we went looking for a broker, QNX's own ports collection carried Mosquitto 2.0.15, two years and a major release behind upstream. Its test suite had never been run on QNX. So we brought the current release across and ran every upstream test on a QNX target, one by one.
+We build Safety Island, a 1 kHz safety loop on QNX 8.0, and needed it to talk to the rest of the vehicle over MQTT. When we went looking for a broker, QNX's own ports collection carried Mosquitto 2.0.15, several releases behind upstream, and we could find no published results of its test suite on QNX. So we brought the current release across and ran every upstream test on a QNX target, one by one.
 
 The first full run passed 311 of 391. The broker crashed in 17 tests, and QNX's `dumper` and the SDP's `gdb` traced every crash to the same bug: log messages that passed NULL to `%s`. glibc quietly prints `(null)`; QNX's libc does what the C standard allows and faults. That bug sits in upstream Mosquitto on every platform, Linux included. QNX found it.
 
