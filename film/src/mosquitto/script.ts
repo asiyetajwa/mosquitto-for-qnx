@@ -15,7 +15,7 @@ export const SCENES = [
   { id: 'bug', voiceover: 'Linux prints the word null, and moves on. QNX\'s C library does what the standard allows, and stops. The bug was in Mosquitto on every platform. QNX found it.', minSeconds: 8 },
   { id: 'fix', voiceover: 'We fixed it, and three hundred and eighty one tests passed.', minSeconds: 4 },
   { id: 'last', voiceover: 'The last ten took QNX\'s own tools. We built the HTTP API\'s libraries from QNX\'s port recipes, and read the broker\'s CPU time and memory straight from QNX\'s process manager.', minSeconds: 9 },
-  { id: 'all', voiceover: 'Now all three hundred and ninety one tests pass, on QNX and on Linux. Where QNX works differently, the README says so.', minSeconds: 7 },
+  { id: 'all', voiceover: 'Now all three hundred and ninety one tests pass, on QNX and on Linux. Where QNX works differently, the read me says so.', minSeconds: 7 },
   { id: 'bench', voiceover: 'Then we measured it beside a neighbour that keeps every CPU busy. With the broker given its priority, one message in a thousand took under six hundred microseconds on QNX. On Linux, it took over two thousand.', minSeconds: 10 },
   { id: 'honest', voiceover: 'Linux moves more messages per second. QNX\'s hogs shows why: the network stack runs as its own process, and it is the busiest thing on the system.', minSeconds: 9 },
   { id: 'back', voiceover: 'Every fix is on its way home: a pull request to Eclipse Mosquitto, and Mosquitto two point one point four for QNX\'s own ports collection.', minSeconds: 7 },
